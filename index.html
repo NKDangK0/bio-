@@ -11,17 +11,17 @@
     <!-- FontAwesome & Google Fonts (bổ sung Vampiro One giống đồng hồ mẫu) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;500;600;700&family=UnifrakturMaguntia&family=Vampiro+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,700&family=UnifrakturMaguntia&family=Vampiro+One&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --name-color: #ffffff;
             --desc-color: #cbd5e1;
-            /* Làm khung mờ và trong suốt hơn */
-            --glass-bg: rgba(11, 15, 25, 0.14);
-            --glass-bg-hover: rgba(15, 23, 42, 0.24);
-            --glass-border: rgba(255, 255, 255, 0.11);
-            --glass-border-hover: rgba(255, 255, 255, 0.28);
+            /* Khung trong suốt mờ nhẹ để không che tranh nền */
+            --glass-bg: rgba(11, 15, 25, 0.07);
+            --glass-bg-hover: rgba(15, 23, 42, 0.14);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --glass-border-hover: rgba(255, 255, 255, 0.3);
             --glow-white: 0 0 18px rgba(255, 255, 255, 0.55);
             --radius-lg: 22px;
         }
@@ -34,11 +34,11 @@
 
         /* CON TRỎ CHUỘT CHUẨN GỐC TỪ BIO CỦA BẠN */
         html, body, * {
-            cursor: url('data:image/png;base64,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') 3 0, auto !important;
+            cursor: url("https://r2.zyo.lol/cursor_5bc26070adfa.webp") 16 16, auto !important;
         }
 
         a, button, .audio-control, .like-pill, .disc-wrapper, .progress-container, .social-btn, #enterOverlay, .tilt-card {
-            cursor: url('data:image/png;base64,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') 3 0, pointer !important;
+            cursor: url("https://r2.zyo.lol/cursor_5bc26070adfa.webp") 16 16, pointer !important;
         }
 
         ::selection {
@@ -69,7 +69,7 @@
         .bg-overlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 30% 25%, rgba(15, 23, 42, 0.14), rgba(5, 5, 10, 0.48));
+            background: radial-gradient(circle at 30% 25%, rgba(15, 23, 42, 0.05), rgba(5, 5, 10, 0.28));
             z-index: -9;
             pointer-events: none;
         }
@@ -116,12 +116,16 @@
         }
 
         .enter-title {
-            font-family: 'UnifrakturMaguntia', 'Cinzel', serif;
-            font-size: clamp(32px, 6vw, 48px);
+            font-family: 'Playfair Display', 'Cinzel', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: clamp(34px, 6vw, 54px);
             color: #ffffff;
-            letter-spacing: 3px;
-            text-shadow: 0 0 22px rgba(255, 255, 255, 0.8);
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 24px rgba(255, 255, 255, 0.85), 0 0 44px rgba(255, 255, 255, 0.35);
             animation: breathe 2.2s ease-in-out infinite;
+            text-align: center;
+            padding: 0 18px;
         }
 
         .enter-sub {
@@ -160,8 +164,8 @@
             align-items: center;
             gap: 8px;
             background: var(--glass-bg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--glass-border);
             border-radius: 999px;
             padding: 8px 14px;
@@ -231,8 +235,8 @@
             height: 44px;
             border-radius: 50%;
             background: var(--glass-bg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--glass-border);
             color: #ffffff;
             font-size: 16px;
@@ -270,10 +274,11 @@
 
         .lock-layout {
             width: 100%;
-            max-width: 960px;
+            max-width: 1260px;
             display: grid;
-            grid-template-columns: 1fr 400px;
-            gap: 44px;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 64px;
+            padding: 0 28px;
             align-items: center;
         }
 
@@ -305,23 +310,23 @@
 
         .hero-date {
             font-family: 'Vampiro One', cursive;
-            font-size: clamp(18px, 2.2vw, 24px);
+            font-size: clamp(22px, 2.8vw, 32px);
             font-weight: 400;
-            letter-spacing: 0.8px;
+            letter-spacing: 1px;
             color: #d1d5db;
-            text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
-            margin-bottom: 4px;
+            text-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
+            margin-bottom: 6px;
         }
 
         .hero-clock {
             font-family: 'Vampiro One', cursive;
-            font-size: clamp(72px, 11vw, 124px);
+            font-size: clamp(92px, 13vw, 158px);
             font-weight: 400;
-            line-height: 0.96;
+            line-height: 0.94;
             color: #ffffff;
-            text-shadow: 0 0 18px rgba(255, 255, 255, 0.88), 0 0 40px rgba(255, 255, 255, 0.42);
-            margin-bottom: 24px;
-            letter-spacing: 1px;
+            text-shadow: 0 0 22px rgba(255, 255, 255, 0.9), 0 0 48px rgba(255, 255, 255, 0.45);
+            margin-bottom: 28px;
+            letter-spacing: 1.5px;
         }
 
         .owner-block {
@@ -333,16 +338,16 @@
 
         .avatar-box {
             position: relative;
-            width: 126px;
-            height: 126px;
+            width: 142px;
+            height: 142px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .avatar-img {
-            width: 96px;
-            height: 96px;
+            width: 108px;
+            height: 108px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid rgba(255, 255, 255, 0.45);
@@ -352,8 +357,8 @@
         .avatar-deco {
             position: absolute;
             inset: 0;
-            width: 126px;
-            height: 126px;
+            width: 142px;
+            height: 142px;
             pointer-events: none;
             display: none;
         }
@@ -462,8 +467,8 @@
             height: 44px;
             border-radius: 14px;
             background: var(--glass-bg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--glass-border);
             color: #ffffff;
             font-size: 18px;
@@ -486,18 +491,22 @@
         .lock-feed {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 24px;
+            width: 100%;
+            max-width: 540px;
+            justify-self: end;
             perspective: 1000px;
         }
 
         .tilt-card {
+            width: 100%;
             background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--glass-border);
-            border-radius: var(--radius-lg);
-            padding: 20px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+            border-radius: 26px;
+            padding: 28px 30px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
             transition: border-color 0.3s ease, background 0.3s ease, transform 0.25s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.3s ease;
             transform-style: preserve-3d;
             will-change: transform;
@@ -518,8 +527,8 @@
         }
 
         .disc-wrapper {
-            width: 58px;
-            height: 58px;
+            width: 78px;
+            height: 78px;
             flex-shrink: 0;
             position: relative;
         }
@@ -551,13 +560,25 @@
         }
 
         .music-title {
-            font-size: 15.5px;
-            font-weight: 600;
-            color: #fff;
+            font-family: 'Cinzel', 'Poppins', serif;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 1px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            background: linear-gradient(90deg, #94a3b8 0%, #ffffff 45%, #e2e8f0 60%, #94a3b8 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShine 4.5s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+        }
+
+        @keyframes titleShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
         }
 
         .music-subtitle {
@@ -599,7 +620,7 @@
 
         .progress-container {
             width: 100%;
-            height: 5px;
+            height: 6px;
             background: rgba(255, 255, 255, 0.16);
             border-radius: 999px;
             position: relative;
@@ -648,7 +669,7 @@
             background: none;
             border: none;
             color: rgba(255, 255, 255, 0.85);
-            font-size: 16px;
+            font-size: 19px;
             transition: transform 0.2s, color 0.2s;
         }
 
@@ -658,8 +679,8 @@
         }
 
         .ctl-play {
-            width: 42px;
-            height: 42px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(255, 255, 255, 0.3);
@@ -688,8 +709,8 @@
 
         .dc-avatar-wrap {
             position: relative;
-            width: 58px;
-            height: 58px;
+            width: 78px;
+            height: 78px;
             flex-shrink: 0;
             display: flex;
             align-items: center;
@@ -697,28 +718,28 @@
         }
 
         .dc-avatar {
-            width: 48px;
-            height: 48px;
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.38);
+            border: 2px solid rgba(255, 255, 255, 0.42);
         }
 
         .dc-deco {
             position: absolute;
             inset: 0;
-            width: 58px;
-            height: 58px;
+            width: 78px;
+            height: 78px;
             pointer-events: none;
             display: none;
         }
 
         .dc-status-dot {
             position: absolute;
-            bottom: 3px;
-            right: 3px;
-            width: 14px;
-            height: 14px;
+            bottom: 4px;
+            right: 4px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
             background: #747f8d;
             border: 2.5px solid #0f172a;
@@ -736,7 +757,7 @@
         }
 
         .dc-name {
-            font-size: 15px;
+            font-size: 19px;
             font-weight: 600;
             color: #fff;
             text-decoration: none;
@@ -762,7 +783,7 @@
         }
 
         .dc-activity {
-            font-size: 12.5px;
+            font-size: 14.5px;
             color: #e2e8f0;
             margin-top: 2px;
             white-space: nowrap;
@@ -772,7 +793,7 @@
 
         .dc-meta {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
+            font-size: 12.5px;
             color: #cbd5e1;
             opacity: 0.85;
             margin-top: 3px;
@@ -792,8 +813,8 @@
             justify-content: center;
             gap: 20px;
             background: var(--glass-bg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--glass-border);
             border-radius: 999px;
             padding: 9px 22px;
@@ -858,18 +879,23 @@
         }
 
         /* RESPONSIVE */
-        @media (max-width: 820px) {
+        @media (max-width: 900px) {
             .page-wrap {
-                padding: 86px 16px 86px;
+                padding: 86px 16px 90px;
             }
             .lock-layout {
                 grid-template-columns: 1fr;
-                max-width: 430px;
-                gap: 28px;
+                max-width: 480px;
+                gap: 32px;
+                padding: 0 8px;
+            }
+            .lock-feed {
+                justify-self: center;
+                max-width: 100%;
             }
             .hero-clock {
-                font-size: 68px;
-                margin-bottom: 18px;
+                font-size: 82px;
+                margin-bottom: 20px;
             }
             .footer-bar {
                 gap: 12px;
@@ -886,7 +912,7 @@
 
     <!-- MÀN HÌNH CLICK TO ENTER -->
     <div id="enterOverlay">
-        <div class="enter-title">click to enter</div>
+        <div class="enter-title">Click để chan Đăng</div>
         <div class="enter-sub">khanhdang.</div>
     </div>
 
@@ -977,7 +1003,7 @@
                             <img src="https://mic.mediacdn.vn/Upload_Moi/1-1-thuoc-la-.jpg" id="discImg" class="disc-img" alt="NKD chill music">
                         </div>
                         <div class="music-meta">
-                            <div class="music-title">NKD chill music</div>
+                            <div class="music-title">NKD · Chill Music</div>
                             <div class="music-subtitle" id="musicStateText">Nhấn để phát nhạc</div>
                         </div>
                         <div class="eq-bars" id="eqBars">
@@ -1051,7 +1077,7 @@
     <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         const DISCORD_ID = "1514256094090760322";
-        const YT_VIDEO_ID = "3j0zz78xhT8";
+        const YT_VIDEO_ID = "zHUDPN570u8";
         const BASE_VIEWS = 367;
         let baseLikes = 89;
         let isLiked = false;
