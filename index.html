@@ -3,59 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>khanhdang.</title>
-    <!-- Favicon Icon trên Tab Trình duyệt -->
+    <title>khanhdang. | bio</title>
     <link rel="icon" type="image/x-icon" href="./images.ico">
-    
-    <!-- Thư viện FontAwesome Icon -->
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="description" content="khanhdang. — bio">
+
+    <!-- FontAwesome & Google Fonts (bổ sung Vampiro One giống đồng hồ mẫu) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <!-- Google Fonts: Bổ sung font Mochiy Pop One & Fredoka cho đồng hồ -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mochiy+Pop+One&family=UnifrakturMaguntia&family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;500;600;700&family=UnifrakturMaguntia&family=Vampiro+One&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --name-color: #ffffff;
+            --desc-color: #cbd5e1;
+            /* Làm khung mờ và trong suốt hơn */
+            --glass-bg: rgba(11, 15, 25, 0.14);
+            --glass-bg-hover: rgba(15, 23, 42, 0.24);
+            --glass-border: rgba(255, 255, 255, 0.11);
+            --glass-border-hover: rgba(255, 255, 255, 0.28);
+            --glow-white: 0 0 18px rgba(255, 255, 255, 0.55);
+            --radius-lg: 22px;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        /* CON TRỎ CHUỘT CHUẨN GỐC SẮC NÉT */
+        /* CON TRỎ CHUỘT CHUẨN GỐC TỪ BIO CỦA BẠN */
         html, body, * {
             cursor: url('data:image/png;base64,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') 3 0, auto !important;
         }
 
-        a, button, .audio-btn, .disc-wrapper, .progress-container, .social-icons a, #enterOverlay {
+        a, button, .audio-control, .like-pill, .disc-wrapper, .progress-container, .social-btn, #enterOverlay, .tilt-card {
             cursor: url('data:image/png;base64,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') 3 0, pointer !important;
+        }
+
+        ::selection {
+            background: #ffffff;
+            color: #050505;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ---------------- VIDEO NỀN & HIỆU ỨNG SAO RƠI ---------------- */
+        .bg-video {
+            position: fixed;
+            inset: 0;
             width: 100vw;
             height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #0f172a;
-            color: #fff;
-            overflow: hidden;
-            position: relative;
+            object-fit: cover;
+            z-index: -10;
+            pointer-events: none;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 30% 25%, rgba(15, 23, 42, 0.14), rgba(5, 5, 10, 0.48));
+            z-index: -9;
+            pointer-events: none;
+        }
+
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -8;
         }
 
         /* ---------------- MÀN HÌNH CLICK TO ENTER ---------------- */
         #enterOverlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.88);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 9999999;
+            inset: 0;
+            background: rgba(5, 5, 8, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 99999;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            gap: 14px;
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
             user-select: none;
         }
 
@@ -65,437 +115,413 @@
             pointer-events: none;
         }
 
-        .enter-text {
+        .enter-title {
             font-family: 'UnifrakturMaguntia', 'Cinzel', serif;
-            font-size: 32px;
+            font-size: clamp(32px, 6vw, 48px);
             color: #ffffff;
-            letter-spacing: 2px;
-            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
-            animation: textBreathe 2s ease-in-out infinite;
+            letter-spacing: 3px;
+            text-shadow: 0 0 22px rgba(255, 255, 255, 0.8);
+            animation: breathe 2.2s ease-in-out infinite;
         }
 
-        @keyframes textBreathe {
-            0%, 100% {
-                opacity: 0.6;
-                transform: scale(0.98);
-                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.02);
-                text-shadow: 0 0 25px rgba(255, 255, 255, 0.95);
-            }
-        }
-
-        /* ---------------- WIDGET ĐỒNG HỒ PHONG CÁCH KÍNH MỜ ĐEN TRẮNG CỰC NÉT ---------------- */
-        .clock-widget {
-            position: fixed;
-            top: 25px;
-            right: 35px;
-            text-align: right;
-            z-index: 10;
-            user-select: none;
-            /* Khung kính mờ tối màu chống chói sáng */
-            background: rgba(15, 23, 42, 0.5);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 22px;
-            padding: 12px 22px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
-            transition: all 0.3s ease;
-        }
-
-        .clock-widget:hover {
-            background: rgba(15, 23, 42, 0.65);
-            border-color: rgba(255, 255, 255, 0.4);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
-        }
-
-        .clock-date {
-            font-family: 'Fredoka', 'Poppins', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: #cbd5e1; /* Màu xám bạc dịu mắt */
+        .enter-sub {
+            font-size: 12px;
+            letter-spacing: 4px;
             text-transform: uppercase;
-            margin-bottom: 2px;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+            color: rgba(255, 255, 255, 0.55);
         }
 
-        /* Ngôi sao trắng phát sáng lung linh */
-        .star-glow {
-            color: #ffffff;
-            display: inline-block;
-            text-shadow: 0 0 8px #ffffff, 0 0 15px #ffffff;
-            animation: starPulse 2.5s infinite ease-in-out;
-            margin: 0 1px;
+        @keyframes breathe {
+            0%, 100% { opacity: 0.65; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.02); }
         }
 
-        @keyframes starPulse {
-            0%, 100% {
-                transform: scale(1);
-                filter: drop-shadow(0 0 2px #fff);
-            }
-            50% {
-                transform: scale(1.25);
-                filter: drop-shadow(0 0 10px #fff);
-            }
-        }
-
-        .clock-time {
-            font-family: 'Mochiy Pop One', 'Fredoka', sans-serif;
-            font-size: 64px; /* Kích thước to tròn vừa vặn hoàn hảo */
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1;
+        /* ---------------- THANH ĐIỀU KHIỂN ÂM LƯỢNG & TIM GÓC TRÁI ---------------- */
+        .top-controls {
+            position: fixed;
+            top: 22px;
+            left: 22px;
             display: flex;
-            align-items: baseline;
-            justify-content: flex-end;
-            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.4);
-        }
-
-        .clock-seconds {
-            font-size: 32px;
-            margin-left: 5px;
-            color: #94a3b8; /* Kim giây màu xám trắng tương phản nhẹ nhàng */
-            text-shadow: none;
-        }
-
-        /* Tự co giãn đẹp mắt trên điện thoại */
-        @media (max-width: 768px) {
-            .clock-widget {
-                top: 15px;
-                right: 15px;
-                padding: 8px 14px;
-                transform: scale(0.7);
-                transform-origin: top right;
-            }
-        }
-
-        /* VIDEO NỀN ĐỘNG WANDERING SAMURAI */
-        .bg-video {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            object-fit: cover;
-            z-index: -999;
-            pointer-events: none;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(15, 23, 42, 0.12);
-            z-index: -998;
-            pointer-events: none;
-        }
-
-        /* NÚT LOA TÔNG TRẮNG - XÁM BẠC */
-        .audio-btn {
-            position: fixed;
-            top: 25px;
-            left: 25px;
-            background: rgba(15, 23, 42, 0.35);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            width: 52px;
-            height: 52px;
-            display: flex;
-            justify-content: center;
             align-items: center;
-            color: #ffffff;
-            font-size: 20px;
+            gap: 10px;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.6s ease 0.2s;
+        }
+
+        body.entered .top-controls {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .audio-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 8px 14px;
+            height: 44px;
             transition: all 0.3s ease;
-            z-index: 99999;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
         }
 
-        .audio-btn:hover { 
-            background: rgba(255, 255, 255, 0.2);
-            border-color: #ffffff;
-            transform: scale(1.1);
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+        .audio-control:hover {
+            border-color: var(--glass-border-hover);
+            background: var(--glass-bg-hover);
         }
 
-        /* KHUNG Ở GIỮA TRONG SUỐT THẤY RÕ NỀN SAMURAI */
-        .card {
-            width: 90%;
-            max-width: 420px;
-            background: rgba(15, 23, 42, 0.18);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 24px;
-            padding: 25px 20px;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
-            position: relative;
-            z-index: 1;
-            max-height: 95vh;
-            overflow-y: auto;
-        }
-
-        .avatar-container {
-            position: relative;
-            width: 120px;
-            height: 120px;
-            margin: 0 auto;
+        .audio-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 16px;
+            width: 24px;
             display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .volume-slider {
+            width: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: width 0.35s ease, opacity 0.25s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .audio-control:hover .volume-slider,
+        .audio-control:focus-within .volume-slider {
+            width: 78px;
+            opacity: 1;
+        }
+
+        .volume-slider input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.25);
+            outline: none;
+        }
+
+        .volume-slider input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+        }
+
+        .like-pill {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            color: #ffffff;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .like-pill:hover {
+            transform: scale(1.08);
+            border-color: var(--glass-border-hover);
+            background: var(--glass-bg-hover);
+        }
+
+        .like-pill.liked {
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.55);
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
+        }
+
+        /* ---------------- BỐ CỤC LOCK-SCREEN 2 CỘT ---------------- */
+        .page-wrap {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
+            padding: 80px 24px 86px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lock-layout {
+            width: 100%;
+            max-width: 960px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 44px;
+            align-items: center;
+        }
+
+        /* Staggered Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px) scale(0.98);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.entered .reveal {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .delay-1 { transition-delay: 0.08s; }
+        .delay-2 { transition-delay: 0.18s; }
+        .delay-3 { transition-delay: 0.28s; }
+        .delay-4 { transition-delay: 0.38s; }
+
+        /* ---------------- CỘT TRÁI: ĐỒNG HỒ PHONG CÁCH VAMPIRO ONE GIỐNG ẢNH MẪU ---------------- */
+        .lock-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            user-select: none;
+        }
+
+        .hero-date {
+            font-family: 'Vampiro One', cursive;
+            font-size: clamp(18px, 2.2vw, 24px);
+            font-weight: 400;
+            letter-spacing: 0.8px;
+            color: #d1d5db;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+            margin-bottom: 4px;
+        }
+
+        .hero-clock {
+            font-family: 'Vampiro One', cursive;
+            font-size: clamp(72px, 11vw, 124px);
+            font-weight: 400;
+            line-height: 0.96;
+            color: #ffffff;
+            text-shadow: 0 0 18px rgba(255, 255, 255, 0.88), 0 0 40px rgba(255, 255, 255, 0.42);
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .owner-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar-box {
+            position: relative;
+            width: 126px;
+            height: 126px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .avatar-img {
-            width: 90px;
-            height: 90px;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
             object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(255, 255, 255, 0.25);
         }
 
-        .avatar-frame {
+        .avatar-deco {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 120px;
-            height: 120px;
+            inset: 0;
+            width: 126px;
+            height: 126px;
             pointer-events: none;
             display: none;
         }
 
-        .name-link {
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .name {
-            font-family: 'Cinzel', serif;
-            font-size: 26px;
-            color: #ffffff;
-            margin: 8px 0 2px 0;
-            text-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
-            transition: 0.3s ease;
-            min-height: 38px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .name-link:hover .name {
-            color: #f8fafc;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 1);
-            transform: scale(1.05);
-        }
-
-        .cursor {
-            display: inline-block;
-            margin-left: 2px;
-            animation: blink 0.7s infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .location {
-            font-size: 12px;
-            color: #cbd5e1;
-            margin-bottom: 15px;
-        }
-
-        .status-box {
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 16px;
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 15px;
-            text-align: left;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .status-avatar {
-            position: relative;
-            width: 40px;
-            height: 40px;
-            flex-shrink: 0;
-        }
-
-        .status-avatar img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #ffffff;
-        }
-
-        .online-dot {
-            width: 12px;
-            height: 12px;
-            background: #747f8d;
-            border-radius: 50%;
+        .status-dot-main {
             position: absolute;
-            bottom: 0;
-            right: 0;
-            border: 2px solid #1e1e1e;
+            bottom: 14px;
+            right: 16px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #747f8d;
+            border: 3px solid #0b0f19;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+            transition: background 0.3s;
         }
 
-        .status-info {
-            overflow: hidden;
-            width: 100%;
-        }
-
-        .status-header {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .status-header h4 {
-            font-size: 13px;
-            font-weight: 600;
-            color: #fff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .discord-badge {
-            font-size: 9px;
-            background: rgba(88, 101, 242, 0.5);
-            padding: 1px 5px;
-            border-radius: 4px;
-            color: #fff;
-            font-weight: 600;
-            flex-shrink: 0;
-        }
-
-        .status-info p {
-            font-size: 11px;
-            color: #94a3b8;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-top: 1px;
-        }
-
-        .status-id {
-            font-size: 10px;
-            color: #64748b;
-            margin-top: 2px;
-        }
-
-        /* ---------------- MUSIC WIDGET STYLES ---------------- */
-        .music-widget {
+        .name-row {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .lyrics-box {
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 20px;
-            padding: 18px 15px;
-            min-height: 80px;
-            display: flex;
-            justify-content: center;
             align-items: center;
-            text-align: center;
-        }
-
-        .lyrics-text {
-            font-size: 16px;
-            font-weight: 500;
-            color: #ffffff;
-            line-height: 1.4;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
-        }
-
-        .player-box {
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 22px;
-            padding: 12px 18px;
-            display: flex;
-            flex-direction: column;
             gap: 8px;
         }
 
-        .progress-container {
-            width: 100%;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            position: relative;
-            margin-top: 4px;
+        .hero-name {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--name-color);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-shadow: var(--glow-white);
+            transition: transform 0.25s ease, text-shadow 0.25s ease;
         }
 
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: #ffffff;
-            border-radius: 10px;
-            position: relative;
+        .hero-name:hover {
+            transform: scale(1.04);
+            text-shadow: 0 0 26px rgba(255, 255, 255, 0.95);
         }
 
-        .progress-bar::after {
-            content: '';
-            position: absolute;
-            right: -5px;
-            top: -3px;
-            width: 10px;
-            height: 10px;
-            background: #ffffff;
-            border-radius: 50%;
-            box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
-        }
-
-        .player-controls {
+        .badge-row {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding-top: 2px;
-        }
-
-        .time-display {
-            font-size: 11px;
-            color: #e2e8f0;
-            font-family: monospace;
-            letter-spacing: 0.5px;
-            min-width: 55px;
-            text-align: left;
-        }
-
-        .btn-icon {
-            background: none;
-            border: none;
+            justify-content: center;
+            gap: 10px;
+            font-size: 16px;
             color: #ffffff;
-            font-size: 14px;
-            transition: 0.2s;
         }
 
-        .btn-icon:hover {
-            transform: scale(1.2);
-            color: #cbd5e1;
+        .badge-icon {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.75));
+            transition: transform 0.25s ease;
+        }
+
+        .badge-icon:hover {
+            transform: translateY(-2px) scale(1.2);
+        }
+
+        .badge-icon::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) scale(0.85);
+            background: rgba(10, 12, 18, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            padding: 3px 9px;
+            border-radius: 7px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+        }
+
+        .badge-icon:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .bio-tagline {
+            font-size: 14px;
+            color: var(--desc-color);
+            letter-spacing: 0.4px;
+            text-shadow: 0 0 14px rgba(255, 255, 255, 0.3);
+            margin-top: 2px;
+        }
+
+        /* Social Buttons */
+        .social-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .social-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            color: #ffffff;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-4px) scale(1.06);
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.65);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+        }
+
+        /* ---------------- CỘT PHẢI: WIDGET FEED MỜ HƠN ---------------- */
+        .lock-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            perspective: 1000px;
+        }
+
+        .tilt-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+            transition: border-color 0.3s ease, background 0.3s ease, transform 0.25s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .tilt-card:hover {
+            border-color: var(--glass-border-hover);
+            background: var(--glass-bg-hover);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4), 0 0 22px rgba(255, 255, 255, 0.1);
+        }
+
+        /* 1. MUSIC PLAYER CARD */
+        .music-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
         }
 
         .disc-wrapper {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
             position: relative;
-            width: 42px;
-            height: 42px;
         }
 
         .disc-img {
@@ -503,7 +529,8 @@
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 16px rgba(255, 255, 255, 0.2);
             animation: spin 8s linear infinite;
             animation-play-state: paused;
         }
@@ -517,448 +544,967 @@
             to { transform: rotate(360deg); }
         }
 
-        .social-icons {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 15px;
+        .music-meta {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
         }
 
-        .social-icons a {
+        .music-title {
+            font-size: 15.5px;
+            font-weight: 600;
             color: #fff;
-            font-size: 20px;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .music-subtitle {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-top: 2px;
+            opacity: 0.8;
+        }
+
+        .eq-bars {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.3s;
-            text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            align-items: flex-end;
+            gap: 3px;
+            height: 18px;
+            flex-shrink: 0;
         }
 
-        .social-icons a:hover {
-            transform: translateY(-4px);
-            background: #5865F2;
-            color: #fff;
-            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.4);
+        .eq-bars span {
+            width: 3px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 99px;
+            opacity: 0.7;
+            transition: height 0.2s;
         }
 
-        .views {
+        .eq-bars.playing span {
+            animation: eqBounce 0.9s ease-in-out infinite alternate;
+        }
+
+        .eq-bars.playing span:nth-child(2) { animation-delay: 0.15s; }
+        .eq-bars.playing span:nth-child(3) { animation-delay: 0.3s; }
+        .eq-bars.playing span:nth-child(4) { animation-delay: 0.45s; }
+
+        @keyframes eqBounce {
+            0% { height: 4px; opacity: 0.5; }
+            100% { height: 18px; opacity: 1; }
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            position: relative;
+            overflow: visible;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 999px;
+            position: relative;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        .progress-bar::after {
+            content: '';
             position: absolute;
-            bottom: 10px;
-            left: 18px;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 11px;
+            height: 11px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+        }
+
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
-            color: #94a3b8;
+            color: #cbd5e1;
+            margin: 8px 0 10px;
+        }
+
+        .player-controls {
             display: flex;
             align-items: center;
-            gap: 5px;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .ctl-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 16px;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .ctl-btn:hover {
+            transform: scale(1.2);
+            color: #fff;
+        }
+
+        .ctl-play {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .ctl-play:hover {
+            background: #ffffff;
+            color: #050505;
+            transform: scale(1.08);
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.65);
+        }
+
+        /* 2. DISCORD PRESENCE CARD */
+        .discord-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+        }
+
+        .dc-avatar-wrap {
+            position: relative;
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dc-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.38);
+        }
+
+        .dc-deco {
+            position: absolute;
+            inset: 0;
+            width: 58px;
+            height: 58px;
+            pointer-events: none;
+            display: none;
+        }
+
+        .dc-status-dot {
+            position: absolute;
+            bottom: 3px;
+            right: 3px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #747f8d;
+            border: 2.5px solid #0f172a;
+        }
+
+        .dc-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dc-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dc-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dc-name:hover {
+            text-decoration: underline;
+        }
+
+        .dc-tag {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: rgba(88, 101, 242, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .dc-activity {
+            font-size: 12.5px;
+            color: #e2e8f0;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dc-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #cbd5e1;
+            opacity: 0.85;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ---------------- FOOTER STATS BAR (ĐỒNG NAI, VIỆT NAM CĂN GIỮA) ---------------- */
+        .footer-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 9px 22px;
+            font-size: 12.5px;
+            color: #f1f5f9;
+            z-index: 40;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            white-space: nowrap;
+        }
+
+        .stat-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .stat-item i {
+            color: #ffffff;
+            font-size: 12px;
+        }
+
+        .stat-loc {
+            padding: 0 14px;
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            font-weight: 500;
+        }
+
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: fixed;
+            bottom: 72px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(15, 23, 42, 0.86);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 10000;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         #yt-player-container {
-            position: absolute;
+            position: fixed;
             width: 1px;
             height: 1px;
-            overflow: hidden;
             opacity: 0;
             pointer-events: none;
             left: -9999px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 820px) {
+            .page-wrap {
+                padding: 86px 16px 86px;
+            }
+            .lock-layout {
+                grid-template-columns: 1fr;
+                max-width: 430px;
+                gap: 28px;
+            }
+            .hero-clock {
+                font-size: 68px;
+                margin-bottom: 18px;
+            }
+            .footer-bar {
+                gap: 12px;
+                padding: 7px 14px;
+                font-size: 11.5px;
+            }
+            .stat-loc {
+                padding: 0 10px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- MÀN HÌNH CHÀO CLICK TO ENTER -->
+    <!-- MÀN HÌNH CLICK TO ENTER -->
     <div id="enterOverlay">
-        <h1 class="enter-text">click to enter</h1>
+        <div class="enter-title">click to enter</div>
+        <div class="enter-sub">khanhdang.</div>
     </div>
 
-    <!-- WIDGET ĐỒNG HỒ PHÁT SÁNG GÓC PHẢI (CÓ KHUNG KÍNH MỜ CHỐNG CHÓI) -->
-    <div class="clock-widget">
-        <div class="clock-date" id="clockDate">SATURDAY, NOVEMBER 21</div>
-        <div class="clock-time">
-            <span id="clockHours">09</span>:<span id="clockMinutes">41</span><span class="clock-seconds" id="clockSeconds">:00</span>
-        </div>
-    </div>
-
-    <!-- Video nền động Wandering Samurai -->
+    <!-- VIDEO NỀN ĐỘNG WANDERING SAMURAI -->
     <video autoplay muted loop playsinline class="bg-video">
         <source src="https://motionbgs.com/media/10118/wandering-samurai.960x540.mp4" type="video/mp4">
-        Trình duyệt của bạn không hỗ trợ video nền.
     </video>
+    <div class="bg-overlay"></div>
 
-    <!-- Khung phát YouTube ẩn -->
+    <!-- CANVAS SAO PIXEL RƠI & HIỆU ỨNG CHUỘT -->
+    <canvas id="snowCanvas"></canvas>
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- YOUTUBE IFRAME ẨN -->
     <div id="yt-player-container">
         <div id="player"></div>
     </div>
 
-    <!-- Nút Loa Bật/Tắt Nhạc -->
-    <div class="audio-btn" id="audioBtn" title="Bật/Tắt âm thanh">
-        <i id="audioIcon" class="fa-solid fa-volume-xmark"></i>
+    <!-- THANH ĐIỀU KHIỂN ÂM LƯỢNG & TIM -->
+    <div class="top-controls">
+        <div class="audio-control">
+            <button class="audio-btn" id="audioBtn" title="Bật/Tắt nhạc">
+                <i id="audioIcon" class="fa-solid fa-volume-high"></i>
+            </button>
+            <div class="volume-slider">
+                <input type="range" id="volRange" min="0" max="100" value="80" title="Âm lượng">
+            </div>
+        </div>
+        <button class="like-pill" id="topLikeBtn" title="Thả tim">
+            <i class="fa-regular fa-heart"></i>
+        </button>
     </div>
 
-    <div class="card">
-        <!-- Khung chứa Avatar & Frame Discord -->
-        <div class="avatar-container">
-            <img class="avatar-img" id="userAvatar" src="./images.ico" alt="Avatar">
-            <img class="avatar-frame" id="userFrame" src="" alt="Discord Decoration">
-        </div>
+    <!-- NỘI DUNG CHÍNH 2 CỘT PHONG CÁCH LOCK SCREEN -->
+    <main class="page-wrap">
+        <div class="lock-layout">
 
-        <!-- Tên hiển thị chạy từng chữ -->
-        <a href="https://discord.com/users/1514256094090760322" target="_blank" class="name-link" title="Xem hồ sơ Discord">
-            <h2 class="name"><span id="displayName"></span><span class="cursor">|</span></h2>
-        </a>
+            <!-- CỘT TRÁI: CLOCK HERO VAMPIRO ONE + PROFILE -->
+            <section class="lock-left">
+                <div class="hero-date reveal delay-1" id="heroDate">Thursday, December 17</div>
+                <div class="hero-clock reveal delay-1" id="heroClock">7:40</div>
 
-        <p class="location"><i class="fa-solid fa-location-dot"></i> Đồng Nai, Việt Nam</p>
-
-        <!-- KHUNG STATUS DISCORD -->
-        <div class="status-box">
-            <div class="status-avatar">
-                <img id="smallAvatar" src="./images.ico" alt="Status Avatar">
-                <div class="online-dot" id="statusDot"></div>
-            </div>
-            <div class="status-info">
-                <div class="status-header">
-                    <h4 id="statusUsername">khanhdang.</h4>
-                    <span class="discord-badge">DISCORD</span>
-                </div>
-                <p id="discordActivity">Chan Bố M đi</p>
-                <div class="status-id"><i class="fa-solid fa-id-card"></i> ID: 1514256094090760322</div>
-            </div>
-        </div>
-
-        <!-- MUSIC PLAYER WIDGET CHUẨN GIAO DIỆN -->
-        <div class="music-widget">
-            <div class="lyrics-box">
-                <p class="lyrics-text">🎶 Đang phát: LƯU NIÊN (Duzme Remix)</p>
-            </div>
-
-            <div class="player-box">
-                <div class="progress-container" id="progressContainer">
-                    <div class="progress-bar" id="progressBar"></div>
-                </div>
-
-                <div class="player-controls">
-                    <span class="time-display" id="timeDisplay">00:00:00</span>
-
-                    <button class="btn-icon" id="heartBtn"><i class="fa-regular fa-heart"></i></button>
-                    <button class="btn-icon" id="prevBtn"><i class="fa-solid fa-backward-step"></i></button>
-
-                    <div class="disc-wrapper" id="discWrapper" title="Phát/Tạm dừng nhạc">
-                        <img src="./images.ico" id="discImg" class="disc-img" alt="Disc">
+                <div class="owner-block reveal delay-2">
+                    <div class="avatar-box">
+                        <img class="avatar-img" id="userAvatar" src="./images.ico" alt="khanhdang.">
+                        <img class="avatar-deco" id="userFrame" src="" alt="Decoration">
+                        <div class="status-dot-main" id="mainStatusDot"></div>
                     </div>
 
-                    <button class="btn-icon" id="nextBtn"><i class="fa-solid fa-forward-step"></i></button>
-                    <button class="btn-icon" id="minusBtn"><i class="fa-regular fa-circle-minus"></i></button>
+                    <div class="name-row">
+                        <a href="https://discord.com/users/1514256094090760322" target="_blank" rel="noopener noreferrer" class="hero-name" id="displayName">khanhdang.</a>
+                        <div class="badge-row">
+                            <span class="badge-icon" data-tip="Đồng Nai, VN"><i class="fa-solid fa-crown"></i></span>
+                            <span class="badge-icon" data-tip="Verified"><i class="fa-solid fa-certificate"></i></span>
+                            <span class="badge-icon" data-tip="Music Lover"><i class="fa-solid fa-headphones"></i></span>
+                            <span class="badge-icon" data-tip="Samurai"><i class="fa-solid fa-moon"></i></span>
+                            <span class="badge-icon" data-tip="Booster"><i class="fa-solid fa-bolt"></i></span>
+                        </div>
+                    </div>
+
+                    <p class="bio-tagline" id="bioTagline">Chan Bố M đi</p>
                 </div>
-            </div>
-        </div>
 
-        <div class="social-icons">
-            <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
-            <a href="https://discord.gg/tg7BTRZht" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
-            <a href="https://www.tiktok.com/@_k...dang_" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-            <a href="#" target="_blank" title="Website"><i class="fa-solid fa-globe"></i></a>
-        </div>
+                <!-- Đã bỏ Facebook, cập nhật link Discord & TikTok mới -->
+                <div class="social-row reveal delay-3">
+                    <button type="button" class="social-btn" id="copyDiscordBtn" title="Copy Discord ID">
+                        <i class="fa-brands fa-discord"></i>
+                    </button>
+                    <a href="https://www.tiktok.com/@ngkhdang123" target="_blank" rel="noopener noreferrer" class="social-btn" title="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="https://discord.gg/qCnnQtG8Ac" target="_blank" rel="noopener noreferrer" class="social-btn" title="Discord Server">
+                        <i class="fa-solid fa-link"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn" title="Website">
+                        <i class="fa-solid fa-globe"></i>
+                    </a>
+                </div>
+            </section>
 
-        <div class="views">
-            <i class="fa-regular fa-eye"></i> <span>367</span>
-        </div>
-    </div>
+            <!-- CỘT PHẢI: WIDGET FEED (ĐÃ BỎ Ô ĐỒNG HỒ, LÀM MỜ HƠN) -->
+            <section class="lock-feed">
 
-    <!-- SCRIPT CHẠY ĐỒNG HỒ & NGÀY THÁNG VỚI NGÔI SAO PHÁT SÁNG -->
+                <!-- WIDGET 1: MUSIC PLAYER -->
+                <div class="tilt-card reveal delay-2">
+                    <div class="music-head">
+                        <div class="disc-wrapper" id="discWrapper" title="Phát/Tạm dừng">
+                            <img src="https://mic.mediacdn.vn/Upload_Moi/1-1-thuoc-la-.jpg" id="discImg" class="disc-img" alt="NKD chill music">
+                        </div>
+                        <div class="music-meta">
+                            <div class="music-title">NKD chill music</div>
+                            <div class="music-subtitle" id="musicStateText">Nhấn để phát nhạc</div>
+                        </div>
+                        <div class="eq-bars" id="eqBars">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                    <div class="progress-container" id="progressContainer">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="time-row">
+                        <span id="curTime">00:00</span>
+                        <span id="totTime">00:00</span>
+                    </div>
+
+                    <div class="player-controls">
+                        <button class="ctl-btn" id="heartBtn" title="Yêu thích">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <button class="ctl-btn" id="prevBtn" title="Tua lại 10s">
+                            <i class="fa-solid fa-backward-step"></i>
+                        </button>
+                        <button class="ctl-play" id="playPauseBtn" title="Phát/Tạm dừng">
+                            <i id="playPauseIcon" class="fa-solid fa-play"></i>
+                        </button>
+                        <button class="ctl-btn" id="nextBtn" title="Tua tới 10s">
+                            <i class="fa-solid fa-forward-step"></i>
+                        </button>
+                        <button class="ctl-btn" id="muteMiniBtn" title="Tắt/Bật tiếng">
+                            <i id="muteMiniIcon" class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- WIDGET 2: DISCORD PRESENCE LIVE (LANYARD) -->
+                <div class="tilt-card reveal delay-3">
+                    <div class="discord-card">
+                        <div class="dc-avatar-wrap">
+                            <img id="smallAvatar" class="dc-avatar" src="./images.ico" alt="Discord">
+                            <img id="smallFrame" class="dc-deco" src="" alt="Decoration">
+                            <div id="statusDot" class="dc-status-dot"></div>
+                        </div>
+                        <div class="dc-info">
+                            <div class="dc-top">
+                                <a href="https://discord.com/users/1514256094090760322" target="_blank" rel="noopener noreferrer" class="dc-name" id="statusUsername">khanhdang.</a>
+                                <span class="dc-tag">DISCORD</span>
+                            </div>
+                            <div class="dc-activity" id="discordActivity">Chan Bố M đi</div>
+                            <div class="dc-meta">
+                                <span><i class="fa-solid fa-id-card"></i> 1514256094090760322</span>
+                                <span id="activityTimer" style="display:none;"><i class="fa-regular fa-clock"></i> <span id="elapsedTime">00:00:00</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER BAR: ĐỒNG NAI, VIỆT NAM NẰM CHÍNH GIỮA -->
+    <footer class="footer-bar reveal delay-4">
+        <span class="stat-item"><i class="fa-regular fa-eye"></i> <span id="viewsCount">367</span></span>
+        <span class="stat-item stat-loc"><i class="fa-solid fa-location-dot"></i> Đồng Nai, Việt Nam</span>
+        <span class="stat-item"><i class="fa-solid fa-heart"></i> <span id="likesCount">89</span></span>
+    </footer>
+
+    <div class="toast" id="toast">Đã sao chép!</div>
+
+    <!-- YOUTUBE IFRAME API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
-        function updateClock() {
-            const now = new Date();
-            
-            const days = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
-            const months = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
-            
-            let dayName = days[now.getDay()];
-            let dayFormatted = dayName;
-            // Thay chữ A đầu tiên thành ngôi sao phát sáng lấp lánh (VD: S★TURDAY)
-            if (dayName.includes('A')) {
-                dayFormatted = dayName.replace('A', '<span class="star-glow">★</span>');
-            }
-            
-            const monthName = months[now.getMonth()];
-            const dateNum = now.getDate();
-            
-            const dateElem = document.getElementById("clockDate");
-            if (dateElem) {
-                dateElem.innerHTML = `${dayFormatted}, ${monthName} ${dateNum}`;
-            }
-            
-            const h = String(now.getHours()).padStart(2, '0');
-            const m = String(now.getMinutes()).padStart(2, '0');
-            const s = String(now.getSeconds()).padStart(2, '0');
-            
-            const hoursElem = document.getElementById("clockHours");
-            const minsElem = document.getElementById("clockMinutes");
-            const secsElem = document.getElementById("clockSeconds");
-            
-            if (hoursElem) hoursElem.innerText = h;
-            if (minsElem) minsElem.innerText = m;
-            if (secsElem) secsElem.innerText = `:${s}`;
+        const DISCORD_ID = "1514256094090760322";
+        const YT_VIDEO_ID = "3j0zz78xhT8";
+        const BASE_VIEWS = 367;
+        let baseLikes = 89;
+        let isLiked = false;
+
+        let ytPlayer = null;
+        let isPlaying = false;
+        let isMuted = false;
+        let hasEntered = false;
+        let timerInterval = null;
+        let activityStartedAt = null;
+        let rawName = "khanhdang.";
+
+        /* ---------- TOAST ---------- */
+        const toastEl = document.getElementById("toast");
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
         }
 
-        setInterval(updateClock, 1000);
-        updateClock();
-    </script>
+        /* ---------- COPY DISCORD ---------- */
+        document.getElementById("copyDiscordBtn").addEventListener("click", () => {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(DISCORD_ID).then(() => {
+                    showToast("Đã copy Discord ID: " + DISCORD_ID);
+                }).catch(() => showToast("ID: " + DISCORD_ID));
+            } else {
+                showToast("ID: " + DISCORD_ID);
+            }
+        });
 
-    <!-- SCRIPT CHẠY HIỆU ỨNG TIÊU ĐỀ TAB -->
-    <script>
+        /* ---------- SCRAMBLE NAME EFFECT ---------- */
+        const scrambleChars = "!<>-_\\/[]{}—=+*^?#________";
+        function scrambleText(el, targetText) {
+            let frame = 0;
+            const totalFrames = 26;
+            const interval = setInterval(() => {
+                let out = "";
+                for (let i = 0; i < targetText.length; i++) {
+                    if (i < (frame / totalFrames) * targetText.length) {
+                        out += targetText[i];
+                    } else {
+                        out += scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+                    }
+                }
+                el.textContent = out;
+                frame++;
+                if (frame > totalFrames) {
+                    el.textContent = targetText;
+                    clearInterval(interval);
+                }
+            }, 32);
+        }
+
+        const displayNameEl = document.getElementById("displayName");
+        displayNameEl.addEventListener("mouseenter", () => scrambleText(displayNameEl, rawName));
+
+        /* ---------- COUNT-UP EFFECT ---------- */
+        function animateCount(el, target) {
+            const duration = 1200;
+            const start = performance.now();
+            function step(now) {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(target * eased).toLocaleString();
+                if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        /* ---------- LIKE TOGGLE ---------- */
+        function toggleLike() {
+            isLiked = !isLiked;
+            const topBtn = document.getElementById("topLikeBtn");
+            const topIcon = topBtn.querySelector("i");
+            const cardBtn = document.getElementById("heartBtn");
+            const cardIcon = cardBtn.querySelector("i");
+            const likesEl = document.getElementById("likesCount");
+
+            if (isLiked) {
+                baseLikes++;
+                topBtn.classList.add("liked");
+                topIcon.className = "fa-solid fa-heart";
+                cardIcon.className = "fa-solid fa-heart";
+                cardIcon.style.color = "#ef4444";
+                showToast("Cảm ơn đã thả tim ❤️");
+            } else {
+                baseLikes--;
+                topBtn.classList.remove("liked");
+                topIcon.className = "fa-regular fa-heart";
+                cardIcon.className = "fa-regular fa-heart";
+                cardIcon.style.color = "";
+            }
+            likesEl.textContent = baseLikes.toLocaleString();
+        }
+        document.getElementById("topLikeBtn").addEventListener("click", toggleLike);
+        document.getElementById("heartBtn").addEventListener("click", toggleLike);
+
+        /* ---------- HERO CLOCK UPDATER (12H PHONG CÁCH GIỐNG ẢNH MẪU) ---------- */
+        const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+        function updateClocks() {
+            const now = new Date();
+            let h = now.getHours() % 12;
+            h = h === 0 ? 12 : h;
+            const mm = String(now.getMinutes()).padStart(2, "0");
+
+            document.getElementById("heroDate").textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
+            document.getElementById("heroClock").textContent = `${h}:${mm}`;
+
+            if (activityStartedAt) {
+                const elapsed = Math.max(0, Math.floor((Date.now() - activityStartedAt) / 1000));
+                const eh = String(Math.floor(elapsed / 3600)).padStart(2, "0");
+                const em = String(Math.floor((elapsed % 3600) / 60)).padStart(2, "0");
+                const es = String(elapsed % 60).padStart(2, "0");
+                document.getElementById("elapsedTime").textContent = `${eh}:${em}:${es}`;
+            }
+        }
+        updateClocks();
+        setInterval(updateClocks, 1000);
+
+        /* ---------- TAB TITLE TYPING ---------- */
         const titleText = "khanhdang. | bio";
-        let titleIdx = 0;
-        let isTitleDeleting = false;
-
+        let tIdx = 0, tDel = false;
         function animateTitle() {
-            if (!isTitleDeleting) {
-                document.title = titleText.substring(0, titleIdx + 1);
-                titleIdx++;
-                if (titleIdx === titleText.length) {
-                    isTitleDeleting = true;
+            document.title = titleText.substring(0, tIdx) || "k";
+            if (!tDel) {
+                tIdx++;
+                if (tIdx > titleText.length) {
+                    tDel = true;
                     setTimeout(animateTitle, 2000);
                     return;
                 }
             } else {
-                document.title = titleText.substring(0, titleIdx - 1);
-                titleIdx--;
-                if (titleIdx === 0) {
-                    isTitleDeleting = false;
-                }
+                tIdx--;
+                if (tIdx === 1) tDel = false;
             }
-            setTimeout(animateTitle, isTitleDeleting ? 120 : 220);
+            setTimeout(animateTitle, tDel ? 110 : 200);
         }
-
         animateTitle();
-    </script>
 
-    <!-- SCRIPT CHẠY GÕ CHỮ CHO TÊN CHÍNH -->
-    <script>
-        let rawName = "khanhdang.";
-        let nameIdx = 0;
-        let isNameDeleting = false;
-
-        function animateDisplayName() {
-            const nameElem = document.getElementById('displayName');
-            if (!nameElem) return;
-
-            if (!isNameDeleting) {
-                nameElem.innerText = rawName.substring(0, nameIdx + 1);
-                nameIdx++;
-                if (nameIdx === rawName.length) {
-                    isNameDeleting = true;
-                    setTimeout(animateDisplayName, 2500);
-                    return;
-                }
-            } else {
-                nameElem.innerText = rawName.substring(0, nameIdx - 1);
-                nameIdx--;
-                if (nameIdx === 0) {
-                    isNameDeleting = false;
-                }
-            }
-            setTimeout(animateDisplayName, isNameDeleting ? 100 : 180);
-        }
-
-        animateDisplayName();
-    </script>
-
-    <!-- SCRIPT KẾT NỐI API DISCORD (LANYARD) -->
-    <script>
-        const DISCORD_ID = "1514256094090760322";
-
+        /* ---------- DISCORD LANYARD API (KHÔNG ĐÈ ẢNH KHUNG NHẠC) ---------- */
         async function fetchDiscordData() {
             try {
-                const response = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
-                const res = await response.json();
+                const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`).then(r => r.json());
+                if (!res.success || !res.data) return;
 
-                if (res.success && res.data) {
-                    const data = res.data;
-                    const user = data.discord_user;
+                const data = res.data;
+                const user = data.discord_user;
+                rawName = user.global_name || user.username || rawName;
+                document.getElementById("statusUsername").textContent = rawName;
+                displayNameEl.textContent = rawName;
 
-                    if (user.global_name || user.username) {
-                        rawName = user.global_name || user.username;
+                if (user.avatar) {
+                    const ext = user.avatar.startsWith("a_") ? "gif" : "png";
+                    const avUrl = `https://cdn.discordapp.com/avatars/${DISCORD_ID}/${user.avatar}.${ext}?size=256`;
+                    document.getElementById("userAvatar").src = avUrl;
+                    document.getElementById("smallAvatar").src = avUrl;
+                }
+
+                if (user.avatar_decoration_data) {
+                    const decoUrl = `https://cdn.discordapp.com/avatar-decoration-presets/${user.avatar_decoration_data.asset}.png`;
+                    const mainDeco = document.getElementById("userFrame");
+                    const smallDeco = document.getElementById("smallFrame");
+                    mainDeco.src = decoUrl;
+                    smallDeco.src = decoUrl;
+                    mainDeco.style.display = "block";
+                    smallDeco.style.display = "block";
+                }
+
+                const statusColors = { online: "#23a55a", idle: "#f0b232", dnd: "#f23f43", offline: "#747f8d" };
+                const dotColor = statusColors[data.discord_status] || "#747f8d";
+                document.getElementById("statusDot").style.background = dotColor;
+                document.getElementById("mainStatusDot").style.background = dotColor;
+
+                const actEl = document.getElementById("discordActivity");
+                const tagEl = document.getElementById("bioTagline");
+                const timerWrap = document.getElementById("activityTimer");
+
+                if (data.activities && data.activities.length > 0) {
+                    const custom = data.activities.find(a => a.type === 4);
+                    const game = data.activities.find(a => a.type !== 4);
+
+                    if (custom && custom.state) {
+                        tagEl.textContent = custom.state;
                     }
-                    document.getElementById('statusUsername').innerText = user.global_name || user.username;
-
-                    if (user.avatar) {
-                        const avatarUrl = `https://cdn.discordapp.com/avatars/${DISCORD_ID}/${user.avatar}.${user.avatar.startsWith('a_') ? 'gif' : 'png'}?size=256`;
-                        document.getElementById('userAvatar').src = avatarUrl;
-                        document.getElementById('smallAvatar').src = avatarUrl;
-                        document.getElementById('discImg').src = avatarUrl;
-                    }
-
-                    if (user.avatar_decoration_data) {
-                        const frameAsset = user.avatar_decoration_data.asset;
-                        const frameUrl = `https://cdn.discordapp.com/avatar-decoration-presets/${frameAsset}.png`;
-                        frameElem = document.getElementById('userFrame');
-                        frameElem.src = frameUrl;
-                        frameElem.style.display = 'block';
-                    }
-
-                    const dot = document.getElementById('statusDot');
-                    const statusColors = {
-                        online: '#23a55a',
-                        idle: '#f0b232',
-                        dnd: '#f23f43',
-                        offline: '#747f8d'
-                    };
-                    dot.style.background = statusColors[data.discord_status] || '#747f8d';
-
-                    const activityElem = document.getElementById('discordActivity');
-                    if (data.activities && data.activities.length > 0) {
-                        const customStatus = data.activities.find(a => a.type === 4);
-                        if (customStatus && customStatus.state) {
-                            activityElem.innerText = customStatus.state;
-                        } else if (data.activities[0].name) {
-                            activityElem.innerText = `Playing ${data.activities[0].name}`;
+                    if (game) {
+                        actEl.textContent = `Playing ${game.name}`;
+                        if (game.timestamps && game.timestamps.start) {
+                            activityStartedAt = game.timestamps.start;
+                            timerWrap.style.display = "inline-flex";
+                        } else {
+                            activityStartedAt = null;
+                            timerWrap.style.display = "none";
                         }
-                    } else {
-                        activityElem.innerText = "Chan Bố M đi";
+                    } else if (custom && custom.state) {
+                        actEl.textContent = custom.state;
+                        activityStartedAt = null;
+                        timerWrap.style.display = "none";
                     }
+                } else {
+                    actEl.textContent = "Chan Bố M đi";
+                    activityStartedAt = null;
+                    timerWrap.style.display = "none";
                 }
             } catch (err) {
-                console.log("Lỗi tải dữ liệu Discord:", err);
+                console.log("Lanyard error:", err);
             }
         }
-
         fetchDiscordData();
         setInterval(fetchDiscordData, 10000);
-    </script>
 
-    <!-- XỬ LÝ TRÌNH PHÁT NHẠC VÀ SỰ KIỆN CLICK TO ENTER -->
-    <script src="https://www.youtube.com/iframe_api"></script>
-    <script>
-        let ytPlayer;
-        let isMusicPlaying = false;
-        let timerInterval;
-        let hasEntered = false;
-
-        const audioBtn = document.getElementById("audioBtn");
-        const audioIcon = document.getElementById("audioIcon");
-        const discImg = document.getElementById("discImg");
-        const discWrapper = document.getElementById("discWrapper");
-        const progressBar = document.getElementById("progressBar");
-        const timeDisplay = document.getElementById("timeDisplay");
-        const heartBtn = document.getElementById("heartBtn");
-        const enterOverlay = document.getElementById("enterOverlay");
-
+        /* ---------- YOUTUBE PLAYER ---------- */
         function onYouTubeIframeAPIReady() {
-            ytPlayer = new YT.Player('player', {
-                height: '0',
-                width: '0',
-                videoId: 'iFWLSdqeHDE',
-                playerVars: {
-                    'autoplay': 0,
-                    'controls': 0,
-                    'loop': 1,
-                    'playlist': 'iFWLSdqeHDE'
-                },
+            ytPlayer = new YT.Player("player", {
+                height: "0",
+                width: "0",
+                videoId: YT_VIDEO_ID,
+                playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: YT_VIDEO_ID },
                 events: {
-                    'onReady': onPlayerReady,
-                    'onStateChange': onPlayerStateChange
+                    onReady: (e) => {
+                        e.target.setVolume(80);
+                        if (hasEntered) e.target.playVideo();
+                    },
+                    onStateChange: onPlayerStateChange
                 }
             });
         }
 
-        function onPlayerReady(event) {
-            if (hasEntered) {
-                event.target.playVideo();
-            }
+        function fmtSec(sec) {
+            sec = Math.max(0, Math.floor(sec || 0));
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
         }
-
-        function enterBio() {
-            if (hasEntered) return;
-            hasEntered = true;
-
-            enterOverlay.classList.add("hide");
-            setTimeout(() => {
-                enterOverlay.style.display = "none";
-            }, 800);
-
-            if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
-                ytPlayer.playVideo();
-            }
-        }
-
-        enterOverlay.addEventListener("click", enterBio);
-        enterOverlay.addEventListener("touchstart", enterBio);
 
         function onPlayerStateChange(event) {
+            const disc = document.getElementById("discImg");
+            const eq = document.getElementById("eqBars");
+            const icon = document.getElementById("playPauseIcon");
+            const stateTxt = document.getElementById("musicStateText");
+
             if (event.data === YT.PlayerState.PLAYING) {
-                isMusicPlaying = true;
-                audioIcon.className = "fa-solid fa-volume-high";
-                discImg.classList.add("playing");
-                startMusicTimer();
+                isPlaying = true;
+                disc.classList.add("playing");
+                eq.classList.add("playing");
+                icon.className = "fa-solid fa-pause";
+                stateTxt.textContent = "Đang phát nhạc";
+                startTimer();
             } else {
-                isMusicPlaying = false;
-                audioIcon.className = "fa-solid fa-volume-xmark";
-                discImg.classList.remove("playing");
-                stopMusicTimer();
+                isPlaying = false;
+                disc.classList.remove("playing");
+                eq.classList.remove("playing");
+                icon.className = "fa-solid fa-play";
+                stateTxt.textContent = "Đang tạm dừng";
+                clearInterval(timerInterval);
             }
         }
 
-        function startMusicTimer() {
-            stopMusicTimer();
-            timerInterval = setInterval(() => {
-                if (!ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
-
-                const currentTime = ytPlayer.getCurrentTime();
-                const duration = ytPlayer.getDuration() || 1;
-
-                const hours = Math.floor(currentTime / 3600);
-                const minutes = Math.floor((currentTime % 3600) / 60);
-                const seconds = Math.floor(currentTime % 60);
-
-                timeDisplay.innerText = 
-                    String(hours).padStart(2, '0') + ':' +
-                    String(minutes).padStart(2, '0') + ':' +
-                    String(seconds).padStart(2, '0');
-
-                const percent = (currentTime / duration) * 100;
-                progressBar.style.width = percent + '%';
-            }, 100);
-        }
-
-        function stopMusicTimer() {
+        function startTimer() {
             clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+                const cur = ytPlayer.getCurrentTime();
+                const dur = ytPlayer.getDuration() || 1;
+                document.getElementById("curTime").textContent = fmtSec(cur);
+                document.getElementById("totTime").textContent = fmtSec(dur);
+                document.getElementById("progressBar").style.width = `${(cur / dur) * 100}%`;
+            }, 150);
         }
 
         function togglePlay() {
-            if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
-            if (isMusicPlaying) {
-                ytPlayer.pauseVideo();
+            if (!ytPlayer || typeof ytPlayer.playVideo !== "function") return;
+            isPlaying ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+        }
+
+        function toggleMute() {
+            if (!ytPlayer || typeof ytPlayer.mute !== "function") return;
+            isMuted = !isMuted;
+            if (isMuted) {
+                ytPlayer.mute();
+                document.getElementById("audioIcon").className = "fa-solid fa-volume-xmark";
+                document.getElementById("muteMiniIcon").className = "fa-solid fa-volume-xmark";
             } else {
-                ytPlayer.playVideo();
+                ytPlayer.unMute();
+                document.getElementById("audioIcon").className = "fa-solid fa-volume-high";
+                document.getElementById("muteMiniIcon").className = "fa-solid fa-volume-high";
             }
         }
 
-        audioBtn.addEventListener("click", togglePlay);
-        discWrapper.addEventListener("click", togglePlay);
+        document.getElementById("playPauseBtn").addEventListener("click", togglePlay);
+        document.getElementById("discWrapper").addEventListener("click", togglePlay);
+        document.getElementById("audioBtn").addEventListener("click", toggleMute);
+        document.getElementById("muteMiniBtn").addEventListener("click", toggleMute);
 
-        heartBtn.addEventListener("click", () => {
-            const icon = heartBtn.querySelector("i");
-            if (icon.classList.contains("fa-regular")) {
-                icon.className = "fa-solid fa-heart";
-                icon.style.color = "#ef4444";
+        document.getElementById("volRange").addEventListener("input", (e) => {
+            if (!ytPlayer || typeof ytPlayer.setVolume !== "function") return;
+            const v = Number(e.target.value);
+            ytPlayer.setVolume(v);
+            if (v === 0) {
+                ytPlayer.mute();
+                isMuted = true;
+                document.getElementById("audioIcon").className = "fa-solid fa-volume-xmark";
+                document.getElementById("muteMiniIcon").className = "fa-solid fa-volume-xmark";
             } else {
-                icon.className = "fa-regular fa-heart";
-                icon.style.color = "#ffffff";
+                ytPlayer.unMute();
+                isMuted = false;
+                document.getElementById("audioIcon").className = "fa-solid fa-volume-high";
+                document.getElementById("muteMiniIcon").className = "fa-solid fa-volume-high";
+            }
+        });
+
+        document.getElementById("prevBtn").addEventListener("click", () => {
+            if (ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+                ytPlayer.seekTo(Math.max(0, ytPlayer.getCurrentTime() - 10), true);
+            }
+        });
+        document.getElementById("nextBtn").addEventListener("click", () => {
+            if (ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+                ytPlayer.seekTo(ytPlayer.getCurrentTime() + 10, true);
             }
         });
 
         document.getElementById("progressContainer").addEventListener("click", (e) => {
-            if (!ytPlayer || typeof ytPlayer.getDuration !== 'function') return;
+            if (!ytPlayer || typeof ytPlayer.getDuration !== "function") return;
             const rect = e.currentTarget.getBoundingClientRect();
-            const clickX = e.clientX - rect.left;
-            const width = rect.width;
-            const duration = ytPlayer.getDuration();
-            ytPlayer.seekTo((clickX / width) * duration, true);
+            const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+            ytPlayer.seekTo(ratio * ytPlayer.getDuration(), true);
         });
+
+        /* ---------- CLICK TO ENTER ---------- */
+        const enterOverlay = document.getElementById("enterOverlay");
+        function enterBio() {
+            if (hasEntered) return;
+            hasEntered = true;
+            enterOverlay.classList.add("hide");
+            document.body.classList.add("entered");
+            setTimeout(() => { enterOverlay.style.display = "none"; }, 800);
+
+            scrambleText(displayNameEl, rawName);
+            animateCount(document.getElementById("viewsCount"), BASE_VIEWS);
+            animateCount(document.getElementById("likesCount"), baseLikes);
+
+            if (ytPlayer && typeof ytPlayer.playVideo === "function") {
+                ytPlayer.playVideo();
+            }
+        }
+        enterOverlay.addEventListener("click", enterBio);
+        enterOverlay.addEventListener("touchstart", enterBio, { passive: true });
+
+        /* ---------- 3D TILT CARDS ---------- */
+        document.querySelectorAll(".tilt-card").forEach((card) => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(1000px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+            });
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+            });
+        });
+
+        /* ---------- FALLING PIXEL STARS BACKGROUND (GIỐNG ẢNH MẪU) ---------- */
+        (() => {
+            const c = document.getElementById("snowCanvas");
+            const ctx = c.getContext("2d");
+            let w, h;
+            function resize() { w = c.width = innerWidth; h = c.height = innerHeight; }
+            resize();
+            addEventListener("resize", resize);
+
+            const dots = Array.from({ length: 85 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                s: Math.random() * 2 + 1,
+                vy: Math.random() * 0.55 + 0.15,
+                vx: (Math.random() - 0.5) * 0.18,
+                a: Math.random() * 0.75 + 0.2
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                for (const d of dots) {
+                    d.y += d.vy;
+                    d.x += d.vx;
+                    if (d.y > h) { d.y = -4; d.x = Math.random() * w; }
+                    if (d.x > w) d.x = 0;
+                    if (d.x < 0) d.x = w;
+                    ctx.globalAlpha = d.a;
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(d.x, d.y, d.s, d.s);
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        /* ---------- SPARKLING CURSOR TRAIL & CLICK BURST ---------- */
+        (() => {
+            const c = document.getElementById("fxCanvas");
+            const ctx = c.getContext("2d");
+            let w, h;
+            function resize() { w = c.width = innerWidth; h = c.height = innerHeight; }
+            resize();
+            addEventListener("resize", resize);
+
+            const sparks = [];
+            function addSpark(x, y, speed = 0.7, size = 2) {
+                if (sparks.length > 220) sparks.shift();
+                sparks.push({
+                    x, y,
+                    vx: (Math.random() - 0.5) * speed * 2,
+                    vy: (Math.random() - 0.5) * speed * 2,
+                    r: Math.random() * size + 0.8,
+                    life: 1,
+                    decay: 0.02 + Math.random() * 0.025
+                });
+            }
+
+            addEventListener("mousemove", (e) => {
+                addSpark(e.clientX, e.clientY, 0.5, 1.6);
+            });
+            addEventListener("click", (e) => {
+                for (let i = 0; i < 12; i++) {
+                    addSpark(e.clientX, e.clientY, 2.2, 2.4);
+                }
+            });
+
+            function loop() {
+                ctx.clearRect(0, 0, w, h);
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const s = sparks[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.life -= s.decay;
+                    if (s.life <= 0) {
+                        sparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.globalAlpha = s.life;
+                    ctx.fillStyle = "#ffffff";
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+        })();
     </script>
 </body>
 </html>
