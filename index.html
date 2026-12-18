@@ -631,6 +631,10 @@
         }
 
         .hero-clock {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
             font-family: 'Vampiro One', cursive;
             font-size: clamp(92px, 13vw, 158px);
             font-weight: 400;
@@ -644,6 +648,21 @@
                 0 0 22px rgba(255, 255, 255, 0.55);
             margin-bottom: 28px;
             letter-spacing: 1.5px;
+        }
+
+        .hero-sec {
+            font-size: clamp(28px, 3.6vw, 44px);
+            color: #e5ecf7;
+            letter-spacing: 1px;
+            opacity: 0.92;
+            min-width: 1.55em;
+            text-align: left;
+            -webkit-text-stroke: 1.4px rgba(8, 12, 24, 0.82);
+            paint-order: stroke fill;
+            text-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.95),
+                0 4px 16px rgba(0, 0, 0, 0.82),
+                0 0 14px rgba(255, 255, 255, 0.45);
         }
 
         .owner-block {
@@ -1232,6 +1251,10 @@
             .hero-clock {
                 font-size: 82px;
                 margin-bottom: 20px;
+                gap: 5px;
+            }
+            .hero-sec {
+                font-size: 26px;
             }
             .footer-bar {
                 gap: 12px;
@@ -1268,9 +1291,9 @@
         </div>
     </div>
 
-    <!-- VIDEO NỀN ĐỘNG WANDERING SAMURAI -->
-    <video autoplay muted loop playsinline class="bg-video">
-        <source src="https://motionbgs.com/media/10118/wandering-samurai.960x540.mp4" type="video/mp4">
+    <!-- VIDEO NỀN ĐỘNG CÂY KIẾM HOA TRẮNG (TỪ BIO ZENTH) -->
+    <video autoplay muted loop playsinline preload="auto" class="bg-video">
+        <source src="https://r2.zyo.lol/background_a075b0bebf0a.mp4" type="video/mp4">
     </video>
     <div class="bg-overlay"></div>
 
@@ -1305,7 +1328,7 @@
             <!-- CỘT TRÁI: CLOCK HERO VAMPIRO ONE + PROFILE -->
             <section class="lock-left">
                 <div class="hero-date reveal delay-1" id="heroDate">Thursday, December 17</div>
-                <div class="hero-clock reveal delay-1" id="heroClock">7:40</div>
+                <div class="hero-clock reveal delay-1" id="heroClock"><span id="heroTimeMain">7:40</span><span class="hero-sec" id="heroSec">00</span></div>
 
                 <div class="owner-block reveal delay-2">
                     <div class="avatar-box">
@@ -1539,9 +1562,11 @@
             let h = now.getHours() % 12;
             h = h === 0 ? 12 : h;
             const mm = String(now.getMinutes()).padStart(2, "0");
+            const ss = String(now.getSeconds()).padStart(2, "0");
 
             document.getElementById("heroDate").textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
-            document.getElementById("heroClock").textContent = `${h}:${mm}`;
+            document.getElementById("heroTimeMain").textContent = `${h}:${mm}`;
+            document.getElementById("heroSec").textContent = ss;
 
             if (activityStartedAt) {
                 const elapsed = Math.max(0, Math.floor((Date.now() - activityStartedAt) / 1000));
