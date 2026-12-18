@@ -11,7 +11,7 @@
     <!-- FontAwesome & Google Fonts (bổ sung Vampiro One giống đồng hồ mẫu) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,700&family=UnifrakturMaguntia&family=Vampiro+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,700&family=UnifrakturMaguntia&family=Vampiro+One&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -115,24 +115,160 @@
             pointer-events: none;
         }
 
-        .enter-title {
-            font-family: 'Playfair Display', 'Cinzel', serif;
-            font-style: italic;
-            font-weight: 700;
-            font-size: clamp(34px, 6vw, 54px);
+        .enter-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            perspective: 900px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .enter-jump {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            flex-wrap: nowrap;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(56px, 9.8vw, 94px);
+            font-weight: 400;
+            line-height: 1.15;
             color: #ffffff;
-            letter-spacing: 1.5px;
-            text-shadow: 0 0 24px rgba(255, 255, 255, 0.85), 0 0 44px rgba(255, 255, 255, 0.35);
-            animation: breathe 2.2s ease-in-out infinite;
-            text-align: center;
-            padding: 0 18px;
+            letter-spacing: 1px;
+            padding: 12px 18px 6px;
+        }
+
+        .enter-char {
+            position: relative;
+            display: inline-block;
+            opacity: 0;
+            transform-origin: center bottom;
+            will-change: transform, opacity, filter;
+            text-shadow:
+                0 0 10px rgba(255, 255, 255, 0.55),
+                0 0 26px rgba(255, 255, 255, 0.25);
+            animation:
+                charJumpIn 0.78s cubic-bezier(0.22, 1.45, 0.36, 1) var(--d, 0s) forwards,
+                charWave 2.8s ease-in-out var(--w, 1.6s) infinite;
+            transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), text-shadow 0.22s ease;
+        }
+
+        .enter-char:hover {
+            transform: translateY(-10px) scale(1.16) !important;
+            text-shadow:
+                0 0 16px rgba(255, 255, 255, 1),
+                0 0 36px rgba(255, 255, 255, 0.75);
+        }
+
+        .enter-char.is-space {
+            width: 0.32em;
+            animation: none;
+            opacity: 1;
+        }
+
+        .enter-spark {
+            position: absolute;
+            left: 50%;
+            top: 40%;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #ffffff;
+            pointer-events: none;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
+            opacity: 0;
+            animation: sparkPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--sd, 0s) forwards;
+        }
+
+        @keyframes charJumpIn {
+            0% {
+                opacity: 0;
+                transform: translateY(52px) scale(0.42) rotate(var(--r, -12deg));
+                filter: blur(10px);
+                text-shadow: 0 0 4px rgba(255, 255, 255, 0.15);
+            }
+            48% {
+                opacity: 1;
+                transform: translateY(-22px) scale(1.18) rotate(calc(var(--r, -12deg) * -0.25));
+                filter: blur(0px);
+                text-shadow:
+                    0 0 22px rgba(255, 255, 255, 0.95),
+                    0 0 44px rgba(255, 255, 255, 0.6);
+            }
+            74% {
+                opacity: 1;
+                transform: translateY(6px) scale(0.95) rotate(0deg);
+                filter: blur(0px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+                filter: blur(0px);
+                text-shadow:
+                    0 0 10px rgba(255, 255, 255, 0.6),
+                    0 0 26px rgba(255, 255, 255, 0.28);
+            }
+        }
+
+        @keyframes charWave {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+                text-shadow:
+                    0 0 9px rgba(255, 255, 255, 0.45),
+                    0 0 22px rgba(255, 255, 255, 0.22);
+            }
+            50% {
+                transform: translateY(-7px) scale(1.03);
+                text-shadow:
+                    0 0 16px rgba(255, 255, 255, 0.92),
+                    0 0 34px rgba(255, 255, 255, 0.48);
+            }
+        }
+
+        @keyframes sparkPop {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -38px))) scale(0);
+            }
+        }
+
+        .enter-line {
+            width: 0;
+            height: 1px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+            animation: expandEnterLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+        }
+
+        @keyframes expandEnterLine {
+            to { width: min(74vw, 340px); }
         }
 
         .enter-sub {
             font-size: 12px;
-            letter-spacing: 4px;
+            letter-spacing: 6px;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.55);
+            color: rgba(255, 255, 255, 0.62);
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeSubUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+        }
+
+        @keyframes fadeSubUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeSub {
+            to { opacity: 1; }
         }
 
         @keyframes breathe {
@@ -912,8 +1048,11 @@
 
     <!-- MÀN HÌNH CLICK TO ENTER -->
     <div id="enterOverlay">
-        <div class="enter-title">Click để chan Đăng</div>
-        <div class="enter-sub">khanhdang.</div>
+        <div class="enter-stage">
+            <div id="enterJump" class="enter-jump" aria-label="click to enter">click to enter</div>
+            <div class="enter-line"></div>
+            <div class="enter-sub">khanhdang.</div>
+        </div>
     </div>
 
     <!-- VIDEO NỀN ĐỘNG WANDERING SAMURAI -->
@@ -1530,6 +1669,56 @@
                 requestAnimationFrame(loop);
             }
             loop();
+        })();
+    </script>
+
+    <script>
+        (function initJumpLetters() {
+            const container = document.getElementById("enterJump");
+            if (!container) return;
+
+            const phrase = container.textContent;
+            container.textContent = "";
+
+            const stepSec = 0.085;
+            let animIndex = 0;
+
+            for (let i = 0; i < phrase.length; i++) {
+                const ch = phrase[i];
+                const span = document.createElement("span");
+                span.className = "enter-char";
+
+                if (ch === " ") {
+                    span.classList.add("is-space");
+                    span.innerHTML = "&nbsp;";
+                    container.appendChild(span);
+                    continue;
+                }
+
+                const delay = 0.1 + animIndex * stepSec;
+                const waveStart = delay + 0.85;
+                const tilt = (animIndex % 2 === 0 ? -1 : 1) * (10 + (animIndex % 3) * 3);
+
+                span.style.setProperty("--d", delay.toFixed(3) + "s");
+                span.style.setProperty("--w", waveStart.toFixed(3) + "s");
+                span.style.setProperty("--r", tilt + "deg");
+                span.textContent = ch;
+
+                // Bắn 2 tia sáng nhỏ khi mỗi chữ nhảy bật lên
+                for (let s = 0; s < 2; s++) {
+                    const spark = document.createElement("i");
+                    spark.className = "enter-spark";
+                    const tx = (s === 0 ? -1 : 1) * (10 + Math.random() * 18);
+                    const ty = -(24 + Math.random() * 28);
+                    spark.style.setProperty("--tx", tx.toFixed(1) + "px");
+                    spark.style.setProperty("--ty", ty.toFixed(1) + "px");
+                    spark.style.setProperty("--sd", (delay + 0.22 + s * 0.06).toFixed(3) + "s");
+                    span.appendChild(spark);
+                }
+
+                container.appendChild(span);
+                animIndex++;
+            }
         })();
     </script>
 </body>
