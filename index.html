@@ -265,7 +265,12 @@
             animation:
                 charFlyIn 0.95s cubic-bezier(0.18, 1.32, 0.32, 1) var(--d, 0s) forwards,
                 charWave 3s ease-in-out var(--w, 1.9s) infinite;
-            transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), text-shadow 0.22s ease;
+            translate: 0 0;
+            transition:
+                transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1),
+                translate 0.28s cubic-bezier(0.22, 1.35, 0.36, 1),
+                text-shadow 0.24s ease,
+                filter 0.24s ease;
         }
 
         .enter-char:hover {
@@ -590,11 +595,24 @@
 
         /* ---------------- CỘT TRÁI: ĐỒNG HỒ PHONG CÁCH VAMPIRO ONE GIỐNG ẢNH MẪU ---------------- */
         .lock-left {
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
             user-select: none;
+            z-index: 1;
+        }
+
+        /* Vùng tối chuyển mềm vô hình sau cụm giờ & tên để tách chữ khỏi mặt trăng sáng */
+        .lock-left::before {
+            content: "";
+            position: absolute;
+            inset: -38px -56px -28px -56px;
+            background: radial-gradient(ellipse at center, rgba(6, 10, 20, 0.52) 0%, rgba(6, 10, 20, 0.24) 48%, transparent 76%);
+            filter: blur(18px);
+            pointer-events: none;
+            z-index: -1;
         }
 
         .hero-date {
@@ -602,8 +620,13 @@
             font-size: clamp(22px, 2.8vw, 32px);
             font-weight: 400;
             letter-spacing: 1px;
-            color: #d1d5db;
-            text-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
+            color: #f3f6fb;
+            -webkit-text-stroke: 1.1px rgba(8, 12, 24, 0.78);
+            paint-order: stroke fill;
+            text-shadow:
+                0 2px 5px rgba(0, 0, 0, 0.95),
+                0 4px 18px rgba(0, 0, 0, 0.85),
+                0 0 14px rgba(255, 255, 255, 0.35);
             margin-bottom: 6px;
         }
 
@@ -613,7 +636,12 @@
             font-weight: 400;
             line-height: 0.94;
             color: #ffffff;
-            text-shadow: 0 0 22px rgba(255, 255, 255, 0.9), 0 0 48px rgba(255, 255, 255, 0.45);
+            -webkit-text-stroke: 2.2px rgba(8, 12, 24, 0.78);
+            paint-order: stroke fill;
+            text-shadow:
+                0 4px 10px rgba(0, 0, 0, 0.95),
+                0 8px 28px rgba(0, 0, 0, 0.82),
+                0 0 22px rgba(255, 255, 255, 0.55);
             margin-bottom: 28px;
             letter-spacing: 1.5px;
         }
@@ -679,13 +707,21 @@
             color: var(--name-color);
             text-decoration: none;
             letter-spacing: 1px;
-            text-shadow: var(--glow-white);
+            -webkit-text-stroke: 1.2px rgba(8, 12, 24, 0.8);
+            paint-order: stroke fill;
+            text-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.95),
+                0 5px 18px rgba(0, 0, 0, 0.82),
+                0 0 18px rgba(255, 255, 255, 0.48);
             transition: transform 0.25s ease, text-shadow 0.25s ease;
         }
 
         .hero-name:hover {
             transform: scale(1.04);
-            text-shadow: 0 0 26px rgba(255, 255, 255, 0.95);
+            text-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.95),
+                0 5px 18px rgba(0, 0, 0, 0.82),
+                0 0 26px rgba(255, 255, 255, 0.9);
         }
 
         .badge-row {
@@ -2015,6 +2051,9 @@
             let stopped = false;
             let rafId = null;
             const trail = [];
+            const wordWrap = document.querySelector(".enter-word-wrap");
+            const startClock = performance.now();
+            let dragonAlpha = 1;
 
             function onMove(x, y) {
                 if (stopped) return;
@@ -2388,6 +2427,63 @@
 
                 ctx.clearRect(0, 0, w, h);
 
+                // Tính độ mờ của rồng khi lướt qua vùng chữ click to enter
+                let targetAlpha = 1;
+                if (wordWrap) {
+                    const rect = wordWrap.getBoundingClientRect();
+                    const padX = 28;
+                    const padY = 18;
+                    const cx = rect.left + rect.width * 0.5;
+                    const cy = rect.top + rect.height * 0.5;
+                    const rx = Math.max(80, rect.width * 0.5 + padX);
+                    const ry = Math.max(40, rect.height * 0.5 + padY);
+
+                    // Kiểm tra độ phủ của phần đầu & thân trên trong vùng chữ
+                    let insideScore = 0;
+                    const checkIdx = [0, 3, 7, 12, 18];
+                    for (let k = 0; k < checkIdx.length; k++) {
+                        const seg = segments[checkIdx[k]];
+                        const nx = (seg.x - cx) / rx;
+                        const ny = (seg.y - cy) / ry;
+                        const dEll = nx * nx + ny * ny;
+                        if (dEll < 1) {
+                            insideScore += (1 - dEll);
+                        }
+                    }
+                    const overlap = Math.min(1, insideScore / 2.2);
+                    targetAlpha = 1 - overlap * 0.62; // Mờ dịu xuống khoảng 38% khi xuyên qua chữ
+                }
+                dragonAlpha += (targetAlpha - dragonAlpha) * Math.min(1, 0.1 * stepScale);
+
+                // Hiệu ứng chữ bừng sáng & gợn nhẹ theo luồng gió khi đầu rồng bay sát qua
+                if (now - startClock > 1650) {
+                    const letters = document.querySelectorAll(".enter-char:not(.is-space)");
+                    const neck = segments[3];
+                    for (let i = 0; i < letters.length; i++) {
+                        const el = letters[i];
+                        const r = el.getBoundingClientRect();
+                        const lx = r.left + r.width * 0.5;
+                        const ly = r.top + r.height * 0.5;
+                        const dHead = Math.hypot(head.x - lx, head.y - ly);
+                        const dNeck = Math.hypot(neck.x - lx, neck.y - ly);
+                        const dMin = Math.min(dHead, dNeck);
+                        const radius = 118;
+
+                        if (dMin < radius) {
+                            const p = 1 - dMin / radius;
+                            const lift = -(p * p * 11.5);
+                            const bright = 1 + p * 0.55;
+                            el.style.translate = `0 ${lift.toFixed(1)}px`;
+                            el.style.filter = `brightness(${bright.toFixed(2)})`;
+                            el.style.textShadow = `0 0 ${(14 + p * 22).toFixed(0)}px rgba(255,255,255,${(0.75 + p * 0.25).toFixed(2)}), 0 0 ${(30 + p * 30).toFixed(0)}px rgba(190,225,255,${(0.38 + p * 0.52).toFixed(2)})`;
+                        } else if (el.style.translate) {
+                            el.style.translate = "";
+                            el.style.filter = "";
+                            el.style.textShadow = "";
+                        }
+                    }
+                }
+
                 // Vẽ vệt bụi sao kéo theo
                 for (let i = trail.length - 1; i >= 0; i--) {
                     const p = trail[i];
@@ -2413,6 +2509,10 @@
                     }
                     ctx.restore();
                 }
+
+                // Giảm độ đậm toàn bộ thân rồng mượt mà khi bay qua sau vùng chữ
+                ctx.save();
+                ctx.globalAlpha = dragonAlpha;
 
                 // Vẽ 2 cặp chân vuốt mềm mại (đốt 9 & đốt 26)
                 drawLeg(segments[9], -1, bodyRadius(9), time);
@@ -2544,6 +2644,7 @@
 
                 // Vẽ đầu rồng trên cùng
                 drawHead(head, time);
+                ctx.restore();
 
                 rafId = requestAnimationFrame(render);
             }
