@@ -115,62 +115,203 @@
             pointer-events: none;
         }
 
+        #dragonCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
         .enter-stage {
+            position: relative;
+            z-index: 2;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 14px;
-            perspective: 900px;
+            perspective: 1000px;
             user-select: none;
             -webkit-user-select: none;
         }
 
+        .enter-halo {
+            position: absolute;
+            top: 44%;
+            left: 50%;
+            width: min(86vw, 560px);
+            height: 180px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.14) 0%, rgba(186, 214, 255, 0.05) 45%, transparent 72%);
+            filter: blur(18px);
+            pointer-events: none;
+            animation: haloPulse 3.6s ease-in-out infinite;
+        }
+
+        @keyframes haloPulse {
+            0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.95); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+        }
+
+        .enter-word-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 40px 18px;
+        }
+
+        /* Trang trí ngôi sao, trăng khuyết & bụi sao quanh chữ */
+        .enter-decor {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .decor-star {
+            position: absolute;
+            color: #ffffff;
+            opacity: 0;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 18px rgba(190, 220, 255, 0.55));
+            animation:
+                starPopIn 0.7s cubic-bezier(0.22, 1.5, 0.36, 1) var(--sd, 0.9s) forwards,
+                starTwinkle var(--tw, 2.8s) ease-in-out var(--sd2, 1.5s) infinite;
+        }
+
+        .decor-star svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .decor-dot {
+            position: absolute;
+            width: var(--sz, 4px);
+            height: var(--sz, 4px);
+            border-radius: 50%;
+            background: #ffffff;
+            opacity: 0;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
+            animation:
+                dotFadeIn 0.6s ease var(--sd, 1.1s) forwards,
+                dotFloat var(--tw, 3.4s) ease-in-out var(--sd2, 1.7s) infinite;
+        }
+
+        .decor-crescent {
+            position: absolute;
+            top: 4px;
+            left: 16px;
+            width: 22px;
+            height: 22px;
+            color: #eef4ff;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.85));
+            animation:
+                starPopIn 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) 1.25s forwards,
+                moonSway 4.2s ease-in-out 2.1s infinite;
+        }
+
+        @keyframes starPopIn {
+            0% { opacity: 0; transform: scale(0) rotate(-45deg); }
+            65% { opacity: 1; transform: scale(1.22) rotate(10deg); }
+            100% { opacity: 0.95; transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.84) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.18) rotate(14deg); }
+        }
+
+        @keyframes dotFadeIn {
+            to { opacity: 0.85; }
+        }
+
+        @keyframes dotFloat {
+            0%, 100% { transform: translateY(0px); opacity: 0.35; }
+            50% { transform: translateY(-7px); opacity: 1; }
+        }
+
+        @keyframes moonSway {
+            0%, 100% { transform: rotate(-10deg) translateY(0); }
+            50% { transform: rotate(8deg) translateY(-4px); }
+        }
+
         .enter-jump {
+            position: relative;
+            z-index: 2;
             display: inline-flex;
             align-items: baseline;
             justify-content: center;
             flex-wrap: nowrap;
             font-family: 'Great Vibes', cursive;
-            font-size: clamp(56px, 9.8vw, 94px);
+            font-size: clamp(56px, 9.8vw, 96px);
             font-weight: 400;
             line-height: 1.15;
             color: #ffffff;
-            letter-spacing: 1px;
-            padding: 12px 18px 6px;
+            letter-spacing: 1.5px;
         }
 
         .enter-char {
             position: relative;
             display: inline-block;
             opacity: 0;
-            transform-origin: center bottom;
+            transform-origin: center center;
             will-change: transform, opacity, filter;
             text-shadow:
-                0 0 10px rgba(255, 255, 255, 0.55),
-                0 0 26px rgba(255, 255, 255, 0.25);
+                0 0 12px rgba(255, 255, 255, 0.65),
+                0 0 28px rgba(190, 220, 255, 0.3);
             animation:
-                charJumpIn 0.78s cubic-bezier(0.22, 1.45, 0.36, 1) var(--d, 0s) forwards,
-                charWave 2.8s ease-in-out var(--w, 1.6s) infinite;
+                charFlyIn 0.95s cubic-bezier(0.18, 1.32, 0.32, 1) var(--d, 0s) forwards,
+                charWave 3s ease-in-out var(--w, 1.9s) infinite;
             transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), text-shadow 0.22s ease;
         }
 
         .enter-char:hover {
-            transform: translateY(-10px) scale(1.16) !important;
+            transform: translateY(-11px) scale(1.18) !important;
             text-shadow:
-                0 0 16px rgba(255, 255, 255, 1),
-                0 0 36px rgba(255, 255, 255, 0.75);
+                0 0 18px rgba(255, 255, 255, 1),
+                0 0 38px rgba(210, 230, 255, 0.85);
         }
 
         .enter-char.is-space {
-            width: 0.32em;
+            width: 0.34em;
             animation: none;
             opacity: 1;
+        }
+
+        /* Chấm sao nhỏ ngay trên đỉnh 1 vài chữ */
+        .char-top-star {
+            position: absolute;
+            top: -0.18em;
+            left: 52%;
+            transform: translateX(-50%) scale(0);
+            width: 13px;
+            height: 13px;
+            color: #ffffff;
+            pointer-events: none;
+            opacity: 0;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95));
+            animation:
+                tinyStarPop 0.65s cubic-bezier(0.22, 1.6, 0.36, 1) var(--ts, 1.2s) forwards,
+                tinyStarBlink 2.6s ease-in-out var(--ts2, 1.9s) infinite;
+        }
+
+        @keyframes tinyStarPop {
+            0% { opacity: 0; transform: translateX(-50%) scale(0) rotate(-30deg); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(0deg); }
+        }
+
+        @keyframes tinyStarBlink {
+            0%, 100% { opacity: 0.45; transform: translateX(-50%) scale(0.75) rotate(0deg); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.18) rotate(22deg); }
         }
 
         .enter-spark {
             position: absolute;
             left: 50%;
-            top: 40%;
+            top: 42%;
             width: 4px;
             height: 4px;
             border-radius: 50%;
@@ -178,36 +319,35 @@
             pointer-events: none;
             box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
             opacity: 0;
-            animation: sparkPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--sd, 0s) forwards;
+            animation: sparkPop 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--sd, 0s) forwards;
         }
 
-        @keyframes charJumpIn {
+        @keyframes charFlyIn {
             0% {
                 opacity: 0;
-                transform: translateY(52px) scale(0.42) rotate(var(--r, -12deg));
-                filter: blur(10px);
-                text-shadow: 0 0 4px rgba(255, 255, 255, 0.15);
+                transform: translate(var(--fx, 0px), var(--fy, -120px)) scale(0.35) rotate(var(--r, -35deg));
+                filter: blur(12px);
+                text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
             }
-            48% {
+            55% {
                 opacity: 1;
-                transform: translateY(-22px) scale(1.18) rotate(calc(var(--r, -12deg) * -0.25));
+                transform: translate(calc(var(--fx, 0px) * -0.06), calc(var(--fy, -120px) * -0.06)) scale(1.16) rotate(calc(var(--r, -35deg) * -0.18));
                 filter: blur(0px);
                 text-shadow:
-                    0 0 22px rgba(255, 255, 255, 0.95),
-                    0 0 44px rgba(255, 255, 255, 0.6);
+                    0 0 24px rgba(255, 255, 255, 0.98),
+                    0 0 48px rgba(190, 220, 255, 0.65);
             }
-            74% {
+            78% {
                 opacity: 1;
-                transform: translateY(6px) scale(0.95) rotate(0deg);
-                filter: blur(0px);
+                transform: translate(calc(var(--fx, 0px) * 0.02), calc(var(--fy, -120px) * 0.02)) scale(0.96) rotate(0deg);
             }
             100% {
                 opacity: 1;
-                transform: translateY(0) scale(1) rotate(0deg);
+                transform: translate(0, 0) scale(1) rotate(0deg);
                 filter: blur(0px);
                 text-shadow:
-                    0 0 10px rgba(255, 255, 255, 0.6),
-                    0 0 26px rgba(255, 255, 255, 0.28);
+                    0 0 12px rgba(255, 255, 255, 0.68),
+                    0 0 28px rgba(190, 220, 255, 0.32);
             }
         }
 
@@ -215,52 +355,65 @@
             0%, 100% {
                 transform: translateY(0px) scale(1);
                 text-shadow:
-                    0 0 9px rgba(255, 255, 255, 0.45),
-                    0 0 22px rgba(255, 255, 255, 0.22);
+                    0 0 10px rgba(255, 255, 255, 0.52),
+                    0 0 24px rgba(190, 220, 255, 0.25);
             }
             50% {
-                transform: translateY(-7px) scale(1.03);
+                transform: translateY(-6px) scale(1.03);
                 text-shadow:
-                    0 0 16px rgba(255, 255, 255, 0.92),
-                    0 0 34px rgba(255, 255, 255, 0.48);
+                    0 0 18px rgba(255, 255, 255, 0.95),
+                    0 0 36px rgba(195, 225, 255, 0.55);
             }
         }
 
         @keyframes sparkPop {
-            0% {
-                opacity: 0;
-                transform: translate(-50%, -50%) scale(0.2);
-            }
-            20% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-                transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -38px))) scale(0);
-            }
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+            22% { opacity: 1; }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -38px))) scale(0); }
+        }
+
+        .enter-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeDivider 0.8s ease 1.45s forwards;
         }
 
         .enter-line {
             width: 0;
             height: 1px;
             border-radius: 999px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
-            box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
-            animation: expandEnterLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.82), transparent);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+            animation: expandEnterLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.5s forwards;
+        }
+
+        .enter-divider-star {
+            width: 12px;
+            height: 12px;
+            color: #ffffff;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95));
+            animation: starTwinkle 2.4s ease-in-out 2s infinite;
+        }
+
+        @keyframes fadeDivider {
+            to { opacity: 1; }
         }
 
         @keyframes expandEnterLine {
-            to { width: min(74vw, 340px); }
+            to { width: min(32vw, 130px); }
         }
 
         .enter-sub {
             font-size: 12px;
             letter-spacing: 6px;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.62);
+            color: rgba(255, 255, 255, 0.68);
             opacity: 0;
             transform: translateY(10px);
-            animation: fadeSubUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+            animation: fadeSubUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
         }
 
         @keyframes fadeSubUp {
@@ -1048,9 +1201,22 @@
 
     <!-- MÀN HÌNH CLICK TO ENTER -->
     <div id="enterOverlay">
+        <canvas id="dragonCanvas" aria-hidden="true"></canvas>
         <div class="enter-stage">
-            <div id="enterJump" class="enter-jump" aria-label="click to enter">click to enter</div>
-            <div class="enter-line"></div>
+            <div class="enter-halo"></div>
+            <div class="enter-word-wrap">
+                <div id="enterDecor" class="enter-decor" aria-hidden="true">
+                    <div class="decor-crescent">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+                    </div>
+                </div>
+                <div id="enterJump" class="enter-jump" aria-label="click to enter">click to enter</div>
+            </div>
+            <div class="enter-divider">
+                <div class="enter-line"></div>
+                <svg class="enter-divider-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg>
+                <div class="enter-line"></div>
+            </div>
             <div class="enter-sub">khanhdang.</div>
         </div>
     </div>
@@ -1673,14 +1839,35 @@
     </script>
 
     <script>
-        (function initJumpLetters() {
+        (function initMultiDirLetters() {
             const container = document.getElementById("enterJump");
+            const decor = document.getElementById("enterDecor");
             if (!container) return;
 
+            const starSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg>';
             const phrase = container.textContent;
             container.textContent = "";
 
-            const stepSec = 0.085;
+            // Mỗi chữ bay vào từ 1 phía khác nhau quanh màn hình
+            const dirs = [
+                { fx: -220, fy: -150, r: -42 }, // c - trên trái
+                { fx:  -60, fy: -210, r:  28 }, // l - thẳng trên
+                { fx: -240, fy:   90, r: -30 }, // i - trái dưới
+                { fx:   90, fy:  195, r:  36 }, // c - dưới phải
+                { fx:  190, fy: -175, r:  45 }, // k - trên phải
+                { fx: -170, fy: -190, r: -26 }, // t - chéo trên trái
+                { fx:  240, fy:  110, r:  32 }, // o - phải dưới
+                { fx: -190, fy:  175, r: -38 }, // e - chéo dưới trái
+                { fx:  140, fy: -205, r:  25 }, // n - trên phải
+                { fx:  255, fy:  -45, r: -34 }, // t - thẳng phải
+                { fx:  -40, fy:  215, r:  40 }, // e - thẳng dưới
+                { fx:  230, fy: -140, r:  48 }  // r - trên phải xa
+            ];
+
+            // Một vài chữ được gắn ngôi sao nhỏ lấp lánh ngay trên đỉnh
+            const crownedChars = new Set([0, 2, 4, 7, 10, 11]);
+
+            const stepSec = 0.08;
             let animIndex = 0;
 
             for (let i = 0; i < phrase.length; i++) {
@@ -1695,30 +1882,673 @@
                     continue;
                 }
 
-                const delay = 0.1 + animIndex * stepSec;
-                const waveStart = delay + 0.85;
-                const tilt = (animIndex % 2 === 0 ? -1 : 1) * (10 + (animIndex % 3) * 3);
+                const d = dirs[animIndex % dirs.length];
+                const delay = 0.08 + animIndex * stepSec;
+                const waveStart = delay + 1.0;
 
+                span.style.setProperty("--fx", d.fx + "px");
+                span.style.setProperty("--fy", d.fy + "px");
+                span.style.setProperty("--r", d.r + "deg");
                 span.style.setProperty("--d", delay.toFixed(3) + "s");
                 span.style.setProperty("--w", waveStart.toFixed(3) + "s");
-                span.style.setProperty("--r", tilt + "deg");
                 span.textContent = ch;
 
-                // Bắn 2 tia sáng nhỏ khi mỗi chữ nhảy bật lên
+                // Ngôi sao nhỏ đính trên đỉnh một số chữ
+                if (crownedChars.has(animIndex)) {
+                    const topStar = document.createElement("span");
+                    topStar.className = "char-top-star";
+                    topStar.style.setProperty("--ts", (delay + 0.72).toFixed(3) + "s");
+                    topStar.style.setProperty("--ts2", (delay + 1.35).toFixed(3) + "s");
+                    topStar.innerHTML = starSvg;
+                    span.appendChild(topStar);
+                }
+
+                // 2 đốm tia sáng khi mỗi chữ bay về đích
                 for (let s = 0; s < 2; s++) {
                     const spark = document.createElement("i");
                     spark.className = "enter-spark";
-                    const tx = (s === 0 ? -1 : 1) * (10 + Math.random() * 18);
-                    const ty = -(24 + Math.random() * 28);
+                    const tx = (s === 0 ? -1 : 1) * (12 + Math.random() * 22);
+                    const ty = (Math.random() > 0.5 ? -1 : 1) * (18 + Math.random() * 26);
                     spark.style.setProperty("--tx", tx.toFixed(1) + "px");
                     spark.style.setProperty("--ty", ty.toFixed(1) + "px");
-                    spark.style.setProperty("--sd", (delay + 0.22 + s * 0.06).toFixed(3) + "s");
+                    spark.style.setProperty("--sd", (delay + 0.45 + s * 0.08).toFixed(3) + "s");
                     span.appendChild(spark);
                 }
 
                 container.appendChild(span);
                 animIndex++;
             }
+
+            // Rải các ngôi sao 4 cánh & hạt bụi sao xung quanh chữ
+            if (decor) {
+                const stars = [
+                    { top: "8%",  left: "14%", size: 15, sd: 1.05, tw: 2.5 },
+                    { top: "2%",  left: "44%", size: 19, sd: 1.18, tw: 3.1 },
+                    { top: "6%",  left: "76%", size: 16, sd: 1.28, tw: 2.7 },
+                    { top: "18%", left: "92%", size: 22, sd: 1.35, tw: 3.4 },
+                    { top: "68%", left: "3%",  size: 16, sd: 1.22, tw: 2.9 },
+                    { top: "76%", left: "88%", size: 14, sd: 1.4,  tw: 2.4 },
+                    { top: "22%", left: "28%", size: 10, sd: 1.3,  tw: 2.2 },
+                    { top: "14%", left: "63%", size: 11, sd: 1.38, tw: 2.6 }
+                ];
+
+                stars.forEach((st, idx) => {
+                    const el = document.createElement("span");
+                    el.className = "decor-star";
+                    el.style.top = st.top;
+                    el.style.left = st.left;
+                    el.style.width = st.size + "px";
+                    el.style.height = st.size + "px";
+                    el.style.setProperty("--sd", st.sd + "s");
+                    el.style.setProperty("--sd2", (st.sd + 0.65 + idx * 0.08).toFixed(2) + "s");
+                    el.style.setProperty("--tw", st.tw + "s");
+                    el.innerHTML = starSvg;
+                    decor.appendChild(el);
+                });
+
+                const dots = [
+                    { top: "16%", left: "8%",  sz: 4, sd: 1.1,  tw: 3.2 },
+                    { top: "10%", left: "35%", sz: 3, sd: 1.25, tw: 2.8 },
+                    { top: "4%",  left: "56%", sz: 4, sd: 1.32, tw: 3.6 },
+                    { top: "20%", left: "83%", sz: 3, sd: 1.4,  tw: 3.0 },
+                    { top: "78%", left: "16%", sz: 3, sd: 1.35, tw: 3.4 },
+                    { top: "82%", left: "70%", sz: 4, sd: 1.48, tw: 2.9 },
+                    { top: "48%", left: "96%", sz: 3, sd: 1.2,  tw: 3.3 },
+                    { top: "42%", left: "0%",  sz: 3, sd: 1.15, tw: 3.1 }
+                ];
+
+                dots.forEach((dt, idx) => {
+                    const el = document.createElement("span");
+                    el.className = "decor-dot";
+                    el.style.top = dt.top;
+                    el.style.left = dt.left;
+                    el.style.setProperty("--sz", dt.sz + "px");
+                    el.style.setProperty("--sd", dt.sd + "s");
+                    el.style.setProperty("--sd2", (dt.sd + 0.55 + idx * 0.07).toFixed(2) + "s");
+                    el.style.setProperty("--tw", dt.tw + "s");
+                    decor.appendChild(el);
+                });
+            }
+        })();
+    </script>
+
+    <script>
+        (function initEnterDragon() {
+            const overlay = document.getElementById("enterOverlay");
+            const canvas = document.getElementById("dragonCanvas");
+            if (!overlay || !canvas) return;
+            const ctx = canvas.getContext("2d");
+
+            let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+            function resize() {
+                w = window.innerWidth;
+                h = window.innerHeight;
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+            window.addEventListener("resize", resize);
+
+            // Tăng số đốt & rút ngắn khoảng cách đốt để đường cong thân rồng mượt như lụa
+            const SEG_COUNT = 46;
+            const SEG_LEN = 8.4;
+            const segments = [];
+            const startX = w * 0.28;
+            const startY = h * 0.46;
+            for (let i = 0; i < SEG_COUNT; i++) {
+                segments.push({
+                    x: startX - i * SEG_LEN,
+                    y: startY,
+                    angle: 0
+                });
+            }
+
+            // Vật lý quán tính mềm mại cho đầu rồng
+            let headVelX = 0;
+            let headVelY = 0;
+            let targetX = startX;
+            let targetY = startY;
+            let pointerActive = false;
+            let lastMoveTime = 0;
+            let lastFrame = performance.now();
+            let stopped = false;
+            let rafId = null;
+            const trail = [];
+
+            function onMove(x, y) {
+                if (stopped) return;
+                targetX = x;
+                targetY = y;
+                pointerActive = true;
+                lastMoveTime = performance.now();
+            }
+
+            window.addEventListener("mousemove", (e) => {
+                onMove(e.clientX, e.clientY);
+            }, { passive: true });
+
+            window.addEventListener("touchmove", (e) => {
+                if (e.touches && e.touches[0]) {
+                    onMove(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            overlay.addEventListener("click", () => {
+                setTimeout(() => {
+                    stopped = true;
+                    if (rafId) cancelAnimationFrame(rafId);
+                }, 900);
+            }, { once: true });
+
+            function bodyRadius(i) {
+                const t = i / (SEG_COUNT - 1);
+                if (i === 0) return 11.5;
+                if (t < 0.14) {
+                    return 9.5 + Math.sin((t / 0.14) * Math.PI * 0.5) * 5.2;
+                }
+                return Math.max(1.0, 14.7 * Math.pow(1 - t, 1.15));
+            }
+
+            function spawnTrail(x, y, vx, vy, size, isStar) {
+                if (trail.length > 120) trail.shift();
+                trail.push({
+                    x: x + (Math.random() - 0.5) * 9,
+                    y: y + (Math.random() - 0.5) * 9,
+                    vx: vx + (Math.random() - 0.5) * 0.45,
+                    vy: vy + (Math.random() - 0.5) * 0.45 - 0.12,
+                    life: 1,
+                    decay: 0.013 + Math.random() * 0.018,
+                    r: size,
+                    isStar,
+                    rot: Math.random() * Math.PI
+                });
+            }
+
+            function drawFourPointStar(x, y, r, rot) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rot);
+                ctx.beginPath();
+                ctx.moveTo(0, -r * 1.45);
+                ctx.quadraticCurveTo(0, 0, r * 1.45, 0);
+                ctx.quadraticCurveTo(0, 0, 0, r * 1.45);
+                ctx.quadraticCurveTo(0, 0, -r * 1.45, 0);
+                ctx.quadraticCurveTo(0, 0, 0, -r * 1.45);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawSmoothCurve(pts, moveToFirst) {
+                if (pts.length < 2) return;
+                if (moveToFirst) ctx.moveTo(pts[0].x, pts[0].y);
+                else ctx.lineTo(pts[0].x, pts[0].y);
+                for (let i = 1; i < pts.length - 1; i++) {
+                    const mx = (pts[i].x + pts[i + 1].x) * 0.5;
+                    const my = (pts[i].y + pts[i + 1].y) * 0.5;
+                    ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+                }
+                const last = pts[pts.length - 1];
+                ctx.lineTo(last.x, last.y);
+            }
+
+            function drawLeg(seg, side, scale, time) {
+                const perp = seg.angle + side * (Math.PI * 0.6);
+                const sway = Math.sin(time * 3.1 + side * 1.4) * 0.14;
+                const sFactor = scale / 12;
+                const hipX = seg.x + Math.cos(perp) * scale * 0.6;
+                const hipY = seg.y + Math.sin(perp) * scale * 0.6;
+                const kneeA = perp + side * (0.48 + sway);
+                const kneeX = hipX + Math.cos(kneeA) * (17 * sFactor);
+                const kneeY = hipY + Math.sin(kneeA) * (17 * sFactor);
+                const footA = seg.angle + Math.PI + side * (0.52 - sway * 0.6);
+                const footX = kneeX + Math.cos(footA) * (14 * sFactor);
+                const footY = kneeY + Math.sin(footA) * (14 * sFactor);
+
+                ctx.save();
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.shadowColor = "rgba(175, 215, 255, 0.85)";
+                ctx.shadowBlur = 12;
+
+                // Đùi / cẳng chân mềm mượt
+                ctx.strokeStyle = "rgba(232, 244, 255, 0.82)";
+                ctx.lineWidth = Math.max(1.8, 3.6 * sFactor);
+                ctx.beginPath();
+                ctx.moveTo(hipX, hipY);
+                ctx.quadraticCurveTo(
+                    (hipX + kneeX) * 0.5 + Math.cos(perp) * 3,
+                    (hipY + kneeY) * 0.5 + Math.sin(perp) * 3,
+                    kneeX, kneeY
+                );
+                ctx.lineTo(footX, footY);
+                ctx.stroke();
+
+                // Dải lụa khí mờ bay ra từ khuỷu chân
+                ctx.strokeStyle = "rgba(200, 228, 255, 0.42)";
+                ctx.lineWidth = 1.2;
+                const wispA = seg.angle + Math.PI + side * 0.25 + Math.sin(time * 4.5 + side) * 0.2;
+                ctx.beginPath();
+                ctx.moveTo(kneeX, kneeY);
+                ctx.quadraticCurveTo(
+                    kneeX + Math.cos(wispA) * 11,
+                    kneeY + Math.sin(wispA) * 11,
+                    kneeX + Math.cos(wispA - side * 0.22) * 21,
+                    kneeY + Math.sin(wispA - side * 0.22) * 21
+                );
+                ctx.stroke();
+
+                // 3 móng vuốt sắc nét ánh bạc
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+                ctx.lineWidth = 1.3;
+                for (let c = -1; c <= 1; c++) {
+                    const ca = footA + c * 0.46;
+                    ctx.beginPath();
+                    ctx.moveTo(footX, footY);
+                    ctx.quadraticCurveTo(
+                        footX + Math.cos(ca) * 5,
+                        footY + Math.sin(ca) * 5,
+                        footX + Math.cos(ca + c * 0.25) * 9,
+                        footY + Math.sin(ca + c * 0.25) * 9
+                    );
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            function drawManeAndNeckWisps(neckSeg, time) {
+                ctx.save();
+                ctx.lineCap = "round";
+                ctx.shadowColor = "rgba(180, 218, 255, 0.9)";
+                ctx.shadowBlur = 12;
+
+                for (const side of [-1, 1]) {
+                    for (let k = 0; k < 2; k++) {
+                        const baseA = neckSeg.angle + Math.PI + side * (0.48 + k * 0.28);
+                        const len = 24 + k * 14;
+                        const wave = Math.sin(time * 5.2 - k * 1.1 + side) * (7 + k * 3);
+                        const sx = neckSeg.x + Math.cos(neckSeg.angle + side * Math.PI * 0.5) * 7;
+                        const sy = neckSeg.y + Math.sin(neckSeg.angle + side * Math.PI * 0.5) * 7;
+                        const ex = sx + Math.cos(baseA) * len + Math.cos(neckSeg.angle + Math.PI * 0.5) * wave;
+                        const ey = sy + Math.sin(baseA) * len + Math.sin(neckSeg.angle + Math.PI * 0.5) * wave;
+                        const cx = (sx + ex) * 0.5 + Math.cos(neckSeg.angle + side * Math.PI * 0.5) * 9;
+                        const cy = (sy + ey) * 0.5 + Math.sin(neckSeg.angle + side * Math.PI * 0.5) * 9;
+
+                        const grad = ctx.createLinearGradient(sx, sy, ex, ey);
+                        grad.addColorStop(0, "rgba(255, 255, 255, 0.78)");
+                        grad.addColorStop(0.55, "rgba(195, 224, 255, 0.42)");
+                        grad.addColorStop(1, "rgba(195, 224, 255, 0)");
+
+                        ctx.strokeStyle = grad;
+                        ctx.lineWidth = 2.6 - k * 0.7;
+                        ctx.beginPath();
+                        ctx.moveTo(sx, sy);
+                        ctx.quadraticCurveTo(cx, cy, ex, ey);
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+            }
+
+            function drawHead(head, time) {
+                ctx.save();
+                ctx.translate(head.x, head.y);
+                ctx.rotate(head.angle);
+
+                // Râu rồng mảnh dài uốn sóng đôi
+                ctx.lineCap = "round";
+                ctx.shadowColor = "rgba(180, 222, 255, 0.85)";
+                ctx.shadowBlur = 10;
+                for (const side of [-1, 1]) {
+                    const w1 = Math.sin(time * 5.8 + side * 0.9) * 6.5;
+                    const w2 = Math.cos(time * 4.4 + side * 1.1) * 13;
+                    const wg = ctx.createLinearGradient(18, side * 5, -48, side * 18);
+                    wg.addColorStop(0, "rgba(255, 255, 255, 0.9)");
+                    wg.addColorStop(0.65, "rgba(205, 232, 255, 0.55)");
+                    wg.addColorStop(1, "rgba(205, 232, 255, 0)");
+                    ctx.strokeStyle = wg;
+                    ctx.lineWidth = 1.65;
+                    ctx.beginPath();
+                    ctx.moveTo(19, side * 5.2);
+                    ctx.bezierCurveTo(
+                        4, side * (16 + w1 * 0.4),
+                        -20, side * (25 + w1),
+                        -48, side * (17 + w2)
+                    );
+                    ctx.stroke();
+                }
+
+                // Cặp sừng hươu / sừng rồng ngọc trai phân nhánh mềm mại
+                ctx.shadowColor = "rgba(200, 230, 255, 0.9)";
+                ctx.shadowBlur = 14;
+                for (const side of [-1, 1]) {
+                    const hornGrad = ctx.createLinearGradient(0, side * 8, -36, side * 16);
+                    hornGrad.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+                    hornGrad.addColorStop(1, "rgba(185, 220, 255, 0.65)");
+                    ctx.strokeStyle = hornGrad;
+
+                    // Thân sừng chính
+                    ctx.lineWidth = 2.9;
+                    ctx.beginPath();
+                    ctx.moveTo(-2, side * 7.8);
+                    ctx.bezierCurveTo(-12, side * 18, -24, side * 22, -37, side * 14);
+                    ctx.stroke();
+
+                    // Nhánh sừng 1
+                    ctx.lineWidth = 1.75;
+                    ctx.beginPath();
+                    ctx.moveTo(-13, side * 14.5);
+                    ctx.quadraticCurveTo(-19, side * 24, -27, side * 26);
+                    ctx.stroke();
+
+                    // Nhánh sừng 2
+                    ctx.lineWidth = 1.25;
+                    ctx.beginPath();
+                    ctx.moveTo(-23, side * 18.5);
+                    ctx.quadraticCurveTo(-29, side * 24, -34, side * 23);
+                    ctx.stroke();
+                }
+
+                // Khuôn đầu rồng thanh thoát
+                const headGrad = ctx.createLinearGradient(28, 0, -14, 0);
+                headGrad.addColorStop(0, "rgba(255, 255, 255, 1)");
+                headGrad.addColorStop(0.5, "rgba(224, 238, 255, 0.95)");
+                headGrad.addColorStop(1, "rgba(175, 206, 245, 0.88)");
+
+                ctx.fillStyle = headGrad;
+                ctx.shadowColor = "rgba(185, 224, 255, 0.95)";
+                ctx.shadowBlur = 22;
+                ctx.beginPath();
+                ctx.moveTo(27, 0);
+                ctx.quadraticCurveTo(21, -7, 10, -8.5);
+                ctx.quadraticCurveTo(2, -13, -6, -13.5);
+                ctx.lineTo(-13, -8.5);
+                ctx.quadraticCurveTo(-9, 0, -13, 8.5);
+                ctx.lineTo(-6, 13.5);
+                ctx.quadraticCurveTo(2, 13, 10, 8.5);
+                ctx.quadraticCurveTo(21, 7, 27, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                // Nét sống mũi & viền gò má phát sáng
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+                ctx.lineWidth = 1.3;
+                ctx.beginPath();
+                ctx.moveTo(23, 0);
+                ctx.lineTo(-6, 0);
+                ctx.stroke();
+
+                // Đốm sáng mũi rồng
+                ctx.fillStyle = "rgba(205, 234, 255, 0.8)";
+                ctx.beginPath();
+                ctx.arc(20.5, -2.5, 1.1, 0, Math.PI * 2);
+                ctx.arc(20.5, 2.5, 1.1, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Đôi mắt rồng ánh băng long lanh
+                for (const side of [-1, 1]) {
+                    ctx.shadowColor = "#ffffff";
+                    ctx.shadowBlur = 14;
+                    ctx.fillStyle = "#b7e0ff";
+                    ctx.beginPath();
+                    ctx.ellipse(6.5, side * 5.8, 3.3, 1.9, side * 0.22, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = "#ffffff";
+                    ctx.beginPath();
+                    ctx.arc(7.4, side * 5.8, 1.15, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+
+            function render(now) {
+                if (stopped) return;
+                const dt = Math.min(0.05, Math.max(0.008, (now - lastFrame) * 0.001));
+                lastFrame = now;
+                const stepScale = dt * 60;
+                const time = now * 0.001;
+
+                // Tự động lượn vòng hình số 8 rộng và êm ái khi đứng yên
+                if (!pointerActive || now - lastMoveTime > 2300) {
+                    const cx = w * 0.5;
+                    const cy = h * 0.5;
+                    const rx = Math.min(w * 0.36, 370);
+                    const ry = Math.min(h * 0.26, 175);
+                    targetX = cx + Math.sin(time * 0.62) * rx;
+                    targetY = cy + Math.sin(time * 1.24) * ry * 0.7;
+                }
+
+                const head = segments[0];
+                const dx = targetX - head.x;
+                const dy = targetY - head.y;
+                const dist = Math.hypot(dx, dy);
+
+                // Lò xo giảm chấn cho chuyển động đầu rồng mượt & có đà
+                const spring = dist > 180 ? 0.018 : 0.014;
+                const damping = Math.pow(0.84, stepScale);
+                headVelX = (headVelX + dx * spring * stepScale) * damping;
+                headVelY = (headVelY + dy * spring * stepScale) * damping;
+
+                // Giới hạn tốc độ tối đa để không bao giờ bị giật khi quẹt chuột nhanh
+                const maxSpeed = 14.5;
+                const speed = Math.hypot(headVelX, headVelY);
+                if (speed > maxSpeed) {
+                    headVelX = (headVelX / speed) * maxSpeed;
+                    headVelY = (headVelY / speed) * maxSpeed;
+                }
+
+                head.x += headVelX * stepScale;
+                head.y += headVelY * stepScale;
+
+                // Quay góc đầu mượt theo hướng vận tốc
+                if (speed > 0.25) {
+                    const velAngle = Math.atan2(headVelY, headVelX);
+                    let diff = velAngle - head.angle;
+                    while (diff > Math.PI) diff -= Math.PI * 2;
+                    while (diff < -Math.PI) diff += Math.PI * 2;
+                    head.angle += diff * Math.min(1, 0.16 * stepScale);
+                }
+
+                // Cập nhật chuỗi đốt sống kèm sóng uốn mềm tự nhiên dọc thân
+                for (let i = 1; i < SEG_COUNT; i++) {
+                    const prev = segments[i - 1];
+                    const cur = segments[i];
+                    const vx = prev.x - cur.x;
+                    const vy = prev.y - cur.y;
+                    let a = Math.atan2(vy, vx);
+                    cur.angle = a;
+
+                    const t = i / (SEG_COUNT - 1);
+                    const waveEnv = Math.sin(t * Math.PI);
+                    const waveOffset = Math.sin(time * 4.4 - i * 0.28) * 0.72 * waveEnv * Math.min(1, speed * 0.18 + 0.35);
+
+                    const nx = prev.x - Math.cos(a) * SEG_LEN;
+                    const ny = prev.y - Math.sin(a) * SEG_LEN;
+                    cur.x = nx + Math.cos(a + Math.PI * 0.5) * waveOffset;
+                    cur.y = ny + Math.sin(a + Math.PI * 0.5) * waveOffset;
+                }
+
+                // Hạt bụi sao & ngọc sương bạc rơi sau rồng
+                const tail = segments[SEG_COUNT - 1];
+                if (Math.random() < 0.85) {
+                    spawnTrail(
+                        tail.x, tail.y,
+                        -Math.cos(tail.angle) * 0.9,
+                        -Math.sin(tail.angle) * 0.9,
+                        1.4 + Math.random() * 2.5,
+                        Math.random() < 0.42
+                    );
+                }
+                if (Math.random() < 0.35) {
+                    const mid = segments[Math.floor(Math.random() * 22)];
+                    spawnTrail(mid.x, mid.y, 0, -0.25, 1.1 + Math.random() * 1.9, Math.random() < 0.35);
+                }
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Vẽ vệt bụi sao kéo theo
+                for (let i = trail.length - 1; i >= 0; i--) {
+                    const p = trail[i];
+                    p.x += p.vx * stepScale;
+                    p.y += p.vy * stepScale;
+                    p.rot += 0.025 * stepScale;
+                    p.life -= p.decay * stepScale;
+                    if (p.life <= 0) {
+                        trail.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = p.life * 0.82;
+                    ctx.fillStyle = p.isStar ? "#ffffff" : "#d8ecff";
+                    ctx.shadowColor = "rgba(180, 222, 255, 0.95)";
+                    ctx.shadowBlur = p.isStar ? 10 : 7;
+                    if (p.isStar) {
+                        drawFourPointStar(p.x, p.y, p.r * p.life, p.rot);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                // Vẽ 2 cặp chân vuốt mềm mại (đốt 9 & đốt 26)
+                drawLeg(segments[9], -1, bodyRadius(9), time);
+                drawLeg(segments[9], 1, bodyRadius(9), time);
+                drawLeg(segments[26], -1, bodyRadius(26), time + 1.3);
+                drawLeg(segments[26], 1, bodyRadius(26), time + 1.3);
+
+                // Vẽ bờm cổ bay lượn
+                drawManeAndNeckWisps(segments[2], time);
+
+                // Tạo viền trái/phải của thân rồng và vẽ bằng Bézier mượt mà
+                const leftPts = [];
+                const rightPts = [];
+                for (let i = 0; i < SEG_COUNT; i++) {
+                    const s = segments[i];
+                    const r = bodyRadius(i);
+                    const px = Math.cos(s.angle + Math.PI * 0.5) * r;
+                    const py = Math.sin(s.angle + Math.PI * 0.5) * r;
+                    leftPts.push({ x: s.x + px, y: s.y + py });
+                    rightPts.push({ x: s.x - px, y: s.y - py });
+                }
+
+                // Lớp hào quang ngoài màu xanh băng dịu
+                ctx.save();
+                ctx.beginPath();
+                drawSmoothCurve(leftPts, true);
+                drawSmoothCurve(rightPts.slice().reverse(), false);
+                ctx.closePath();
+
+                const outerGlow = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
+                outerGlow.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+                outerGlow.addColorStop(0.28, "rgba(222, 238, 255, 0.9)");
+                outerGlow.addColorStop(0.68, "rgba(170, 206, 248, 0.58)");
+                outerGlow.addColorStop(1, "rgba(175, 212, 255, 0.04)");
+
+                ctx.fillStyle = outerGlow;
+                ctx.shadowColor = "rgba(170, 214, 255, 0.85)";
+                ctx.shadowBlur = 24;
+                ctx.fill();
+                ctx.restore();
+
+                // Sợi sáng sống lưng chạy xuyên suốt từ cổ tới đuôi
+                ctx.save();
+                ctx.beginPath();
+                drawSmoothCurve(segments, true);
+                const spineGrad = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
+                spineGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+                spineGrad.addColorStop(0.6, "rgba(225, 242, 255, 0.65)");
+                spineGrad.addColorStop(1, "rgba(200, 228, 255, 0)");
+                ctx.strokeStyle = spineGrad;
+                ctx.lineWidth = 2.0;
+                ctx.shadowColor = "rgba(255, 255, 255, 0.85)";
+                ctx.shadowBlur = 10;
+                ctx.stroke();
+                ctx.restore();
+
+                // Vảy ngọc trai cong & vây lưng lụa mờ dọc thân
+                ctx.save();
+                ctx.lineCap = "round";
+                for (let i = 2; i < SEG_COUNT - 3; i++) {
+                    const s = segments[i];
+                    const t = i / (SEG_COUNT - 1);
+                    const r = bodyRadius(i);
+                    const alpha = Math.max(0.08, (1 - t) * 0.72);
+
+                    // Vây lưng dạng lá lượn mềm
+                    if (i % 3 === 0 && i < SEG_COUNT - 5) {
+                        const finLen = (1 - t) * 18 + 4;
+                        const sway = Math.sin(time * 4.8 - i * 0.38) * 0.25;
+                        const fa = s.angle + Math.PI + sway;
+                        const fx = s.x + Math.cos(fa) * finLen;
+                        const fy = s.y + Math.sin(fa) * finLen;
+                        ctx.fillStyle = `rgba(225, 242, 255, ${(alpha * 0.55).toFixed(2)})`;
+                        ctx.beginPath();
+                        ctx.moveTo(s.x, s.y);
+                        ctx.quadraticCurveTo(
+                            s.x + Math.cos(fa + 0.4) * finLen * 0.6,
+                            s.y + Math.sin(fa + 0.4) * finLen * 0.6,
+                            fx, fy
+                        );
+                        ctx.quadraticCurveTo(
+                            s.x + Math.cos(fa - 0.32) * finLen * 0.5,
+                            s.y + Math.sin(fa - 0.32) * finLen * 0.5,
+                            s.x - Math.cos(s.angle) * 5,
+                            s.y - Math.sin(s.angle) * 5
+                        );
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+
+                    // Vảy bán nguyệt lấp lánh trên thân
+                    if (i % 2 === 1 && r > 3.2) {
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${(alpha * 0.55).toFixed(2)})`;
+                        ctx.lineWidth = 1.05;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, r * 0.64, s.angle - 1.1, s.angle + 1.1);
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+
+                // Chùm đuôi mây bạc 3 dải uốn lượn
+                ctx.save();
+                const ta = tail.angle + Math.PI;
+                for (let f = -1; f <= 1; f++) {
+                    const spread = f * 0.34;
+                    const wave = Math.sin(time * 5.4 + f * 1.4) * 10;
+                    const len = f === 0 ? 40 : 28;
+                    const ex = tail.x + Math.cos(ta + spread) * len + Math.cos(ta + Math.PI * 0.5) * wave;
+                    const ey = tail.y + Math.sin(ta + spread) * len + Math.sin(ta + Math.PI * 0.5) * wave;
+                    const tGrad = ctx.createLinearGradient(tail.x, tail.y, ex, ey);
+                    tGrad.addColorStop(0, "rgba(235, 246, 255, 0.72)");
+                    tGrad.addColorStop(1, "rgba(200, 230, 255, 0)");
+                    ctx.strokeStyle = tGrad;
+                    ctx.lineWidth = f === 0 ? 4.2 : 2.3;
+                    ctx.lineCap = "round";
+                    ctx.shadowColor = "rgba(185, 224, 255, 0.9)";
+                    ctx.shadowBlur = 12;
+                    ctx.beginPath();
+                    ctx.moveTo(tail.x, tail.y);
+                    ctx.quadraticCurveTo(
+                        tail.x + Math.cos(ta + spread * 0.5) * len * 0.5,
+                        tail.y + Math.sin(ta + spread * 0.5) * len * 0.5,
+                        ex, ey
+                    );
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // Vẽ đầu rồng trên cùng
+                drawHead(head, time);
+
+                rafId = requestAnimationFrame(render);
+            }
+
+            rafId = requestAnimationFrame(render);
         })();
     </script>
 </body>
