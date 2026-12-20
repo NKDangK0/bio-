@@ -279,7 +279,7 @@
             opacity: 0;
             text-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
             transform: translate3d(var(--fx, 0px), var(--fy, -40px), 0) rotate(var(--r, 0deg)) scale(0.85);
-            animation: charGlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards;
+            animation: charGlideIn 1.05s cubic-bezier(0.18, 0.92, 0.28, 1) var(--d, 0s) forwards;
             will-change: transform, opacity;
             transition: transform 0.18s ease;
         }
@@ -2414,18 +2414,18 @@
             container.textContent = "";
 
             const dirs = [
-                { fx: -60, fy: -45, r: -14 },
-                { fx: -15, fy: -65, r:  10 },
-                { fx: -55, fy:  30, r: -10 },
-                { fx:  25, fy:  55, r:  12 },
-                { fx:  55, fy: -45, r:  14 },
-                { fx: -40, fy: -50, r:  -8 },
-                { fx:  60, fy:  35, r:  10 },
-                { fx: -45, fy:  45, r: -12 },
-                { fx:  35, fy: -55, r:   8 },
-                { fx:  65, fy: -15, r: -10 },
-                { fx: -15, fy:  60, r:  12 },
-                { fx:  55, fy: -38, r:  14 }
+                { fx: -120, fy: -85,  r: -22 },
+                { fx:  -30, fy: -120, r:  16 },
+                { fx: -110, fy:  65,  r: -18 },
+                { fx:   50, fy:  105, r:  18 },
+                { fx:  110, fy: -85,  r:  22 },
+                { fx:  -85, fy: -95,  r: -14 },
+                { fx:  120, fy:  70,  r:  16 },
+                { fx:  -90, fy:  90,  r: -20 },
+                { fx:   70, fy: -105, r:  14 },
+                { fx:  125, fy: -30,  r: -16 },
+                { fx:  -30, fy:  115, r:  18 },
+                { fx:  110, fy: -75,  r:  20 }
             ];
 
             let idx = 0;
@@ -2443,7 +2443,7 @@
                 span.style.setProperty("--fx", d.fx + "px");
                 span.style.setProperty("--fy", d.fy + "px");
                 span.style.setProperty("--r", d.r + "deg");
-                span.style.setProperty("--d", (0.04 + idx * 0.045).toFixed(3) + "s");
+                span.style.setProperty("--d", (0.35 + idx * 0.11).toFixed(3) + "s");
                 span.textContent = ch;
                 container.appendChild(span);
                 idx++;
